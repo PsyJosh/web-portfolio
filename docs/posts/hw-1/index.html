@@ -2,19 +2,25 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.3.450">
+<meta name="generator" content="quarto-1.10.18">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Joshua Vargas">
 <meta name="dcterms.date" content="2023-10-15">
 
-<title>PsyJosh Project - Interactions with NOAA Data</title>
+<title>Interactions with NOAA Data – PsyJosh Project</title>
 <style>
-code{white-space: pre-wrap;}
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -23,6 +29,7 @@ ul.task-list li input[type="checkbox"] {
   vertical-align: middle;
 }
 /* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
 pre > code.sourceCode { white-space: pre; position: relative; }
 pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
 pre > code.sourceCode > span:empty { height: 1.2em; }
@@ -59,29 +66,36 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </style>
 
 
-<script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="../../site_libs/quarto-nav/quarto-nav.js"></script>
 <script src="../../site_libs/quarto-nav/headroom.min.js"></script>
 <script src="../../site_libs/clipboard/clipboard.min.js"></script>
 <script src="../../site_libs/quarto-search/autocomplete.umd.js"></script>
 <script src="../../site_libs/quarto-search/fuse.min.js"></script>
 <script src="../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../">
-<script src="../../site_libs/quarto-html/quarto.js"></script>
+<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap.min.css" rel="stylesheet" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-ad92dfe4e753dd523d961b2898d112e0.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
   "collapse-after": 3,
   "panel-placement": "end",
   "type": "overlay",
-  "limit": 20,
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
   "language": {
     "search-no-results-text": "No results",
     "search-matching-documents-text": "matching documents",
@@ -90,14 +104,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     "search-more-match-text": "more match in this document",
     "search-more-matches-text": "more matches in this document",
     "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
     "search-detached-cancel-button-title": "Cancel",
     "search-submit-button-title": "Submit",
     "search-label": "Search"
   }
 }</script>
+<script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.6/require.min.js" integrity="sha512-c3Nl8+7g4LMSTdrm621y7kf9v3SDPnhxLNhcjFJbKECVnmZHTdo+IRO05sNLTH/D3vA6u1X32ehoLC7WFVdheg==" crossorigin="anonymous"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.5.1/jquery.min.js" integrity="sha512-bLT0Qm9VnAYZDflyKcBaQ2gg0hSYNQrJ8RilYldYQ1FxQYoCLtUjuuRuZo+fjqhx/qtq/1itJ0C2ejDxltZVFg==" crossorigin="anonymous"></script>
 <script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
         <script type="text/javascript">
         window.PlotlyConfig = {MathJaxConfig: 'local'};
@@ -182,41 +196,41 @@ e.exports=function(t){return null!=t&&(n(t)||function(t){return"function"==typeo
 <link rel="stylesheet" href="../../styles.css">
 </head>
 
-<body class="nav-fixed fullcontent">
+<body class="nav-fixed fullcontent quarto-light">
 
 <div id="quarto-search-results"></div>
-  <header id="quarto-header" class="headroom fixed-top">
-    <nav class="navbar navbar-expand-lg navbar-dark ">
+  <header id="quarto-header" class="headroom fixed-top quarto-banner">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
       <div class="navbar-container container-fluid">
-      <div class="navbar-brand-container">
+      <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="../../index.html">
     <span class="navbar-title">PsyJosh Project</span>
     </a>
   </div>
             <div id="quarto-search" class="" title="Search"></div>
-          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
   <span class="navbar-toggler-icon"></span>
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item">
-    <a class="nav-link" href="../../about.html" rel="" target="">
- <span class="menu-text">About Me</span></a>
+    <a class="nav-link" href="../../about.html"> 
+<span class="menu-text">About Me</span></a>
   </li>  
   <li class="nav-item compact">
-    <a class="nav-link" href="https://github.com/" rel="" target=""><i class="bi bi-github" role="img">
+    <a class="nav-link" href="https://github.com/"> <i class="bi bi-github" role="img">
 </i> 
- <span class="menu-text"></span></a>
+<span class="menu-text"></span></a>
   </li>  
   <li class="nav-item compact">
-    <a class="nav-link" href="https://twitter.com" rel="" target=""><i class="bi bi-twitter" role="img">
+    <a class="nav-link" href="https://twitter.com"> <i class="bi bi-twitter" role="img">
 </i> 
- <span class="menu-text"></span></a>
+<span class="menu-text"></span></a>
   </li>  
 </ul>
+          </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
 </div>
-          </div> <!-- /navcollapse -->
       </div> <!-- /container-fluid -->
     </nav>
 </header>
@@ -266,12 +280,13 @@ e.exports=function(t){return null!=t&&(n(t)||function(t){return"function"==typeo
 
 
 
+
 <section id="interactions-with-noaa-data-and-climate-change" class="level1">
 <h1>Interactions with NOAA Data and Climate Change</h1>
 <p>In the target of processing NOAA data for an advanced data visualization, there are several packages we want to include and play with to achieve more informative visualizations. Ultimately, we hope to answer other questions regarding global pattern trends with the code included below.</p>
 <p>First, include all necessary packages. Essential packages include Pandas, NumPy, and PyPlot. Specific packages for this use case include Plotly and SQLLite3.</p>
-<div class="cell" data-execution_count="1">
-<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">## Necessary Packages ##</span></span>
+<div id="f27cefa3" class="cell" data-execution_count="1">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">## Necessary Packages ##</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> matplotlib <span class="im">import</span> pyplot <span class="im">as</span> plt</span>
@@ -282,13 +297,13 @@ e.exports=function(t){return null!=t&&(n(t)||function(t){return"function"==typeo
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> sklearn.linear_model <span class="im">import</span> LinearRegression</span>
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="co">## Load in custom script of functions. ##</span></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="op">%</span>run new_funcs.py</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="op">%</span>run new_funcs.py</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <section id="creating-the-database" class="level2">
 <h2 class="anchored" data-anchor-id="creating-the-database">Creating the Database</h2>
 <p>The code below processes the large CSV file, “temps.csv,” into smaller chunks and reads the data onto a database file. This database file utilizes the SQLLite3 package, and will enable for easier navigation through the larger dataset. The blocks separate between reading the data and writing the data into the <code>noaa.db</code> file.</p>
-<div class="cell" data-execution_count="2">
-<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">## Reading Data ##</span></span>
+<div id="c4e48bd5" class="cell" data-execution_count="2">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">## Reading Data ##</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Reading temperature data.</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>df_iter <span class="op">=</span> pd.read_csv(<span class="st">"temps.csv"</span>, chunksize <span class="op">=</span> <span class="dv">100000</span>)</span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
@@ -298,10 +313,10 @@ e.exports=function(t){return null!=t&&(n(t)||function(t){return"function"==typeo
 <span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Reading stations metadata.</span></span>
 <span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>station_url <span class="op">=</span> <span class="st">"station-metadata.csv"</span></span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>stations <span class="op">=</span> pd.read_csv(station_url)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>stations <span class="op">=</span> pd.read_csv(station_url)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
-<div class="cell" data-execution_count="3">
-<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">## Establishing Database ##</span></span>
+<div id="29b48e86" class="cell" data-execution_count="3">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co">## Establishing Database ##</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Creating connection.</span></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>conn <span class="op">=</span> sqlite3.<span class="ex">connect</span>(<span class="st">"noaa.db"</span>)</span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
@@ -314,7 +329,7 @@ e.exports=function(t){return null!=t&&(n(t)||function(t){return"function"==typeo
 <span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a>countries.to_sql(<span class="st">"countries"</span>, conn, if_exists <span class="op">=</span> <span class="st">"replace"</span>, index <span class="op">=</span> <span class="va">False</span>)</span>
 <span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Reading station metadata into database.</span></span>
-<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>stations.to_sql(<span class="st">"stations"</span>, conn, if_exists <span class="op">=</span> <span class="st">"replace"</span>, index <span class="op">=</span> <span class="va">False</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a>stations.to_sql(<span class="st">"stations"</span>, conn, if_exists <span class="op">=</span> <span class="st">"replace"</span>, index <span class="op">=</span> <span class="va">False</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display" data-execution_count="3">
 <pre><code>27585</code></pre>
 </div>
@@ -323,8 +338,8 @@ e.exports=function(t){return null!=t&&(n(t)||function(t){return"function"==typeo
 <section id="how-does-the-average-yearly-change-in-temperature-vary-within-a-given-country" class="level2">
 <h2 class="anchored" data-anchor-id="how-does-the-average-yearly-change-in-temperature-vary-within-a-given-country">How does the average yearly change in temperature vary within a given country?</h2>
 <p>This question requires the use of the geographic scatter function. The Plotly Express package will be used to generate the necessary interactive plot. Below is the demonstration, the list of plots being: - India, 1980-2020 - The Philippines, 1970-2010 - Russia, 1990-2020</p>
-<div class="cell" data-execution_count="4">
-<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">## India GeoMap Climate Plot, 1980-2020 ##</span></span>
+<div id="21d64a5a" class="cell" data-execution_count="4">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co">## India GeoMap Climate Plot, 1980-2020 ##</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>geomap <span class="op">=</span> temperature_coefficient_plot(<span class="st">"India"</span>,<span class="dv">1980</span>,<span class="dv">2020</span>,<span class="dv">1</span>,<span class="dv">10</span>,</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>                            title <span class="op">=</span> <span class="st">"Yearly Increases of Temperature in India for January, years 1980-2020"</span>,</span>
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>                            zoom <span class="op">=</span> <span class="fl">2.5</span>,</span>
@@ -332,9 +347,8 @@ e.exports=function(t){return null!=t&&(n(t)||function(t){return"function"==typeo
 <span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>                            range_color<span class="op">=</span>[<span class="op">-</span><span class="fl">.17</span>,<span class="fl">.17</span>])</span>
 <span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a>write_html(geomap,<span class="st">"in-1980-2020.html"</span>)</span>
-<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>geomap.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb5-9"><a href="#cb5-9" aria-hidden="true" tabindex="-1"></a>geomap.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
-
 <div>                            <div id="b3580bc2-bc0f-4667-82ce-41bf893bff79" class="plotly-graph-div" style="height:300px; width:100%;"></div>            <script type="text/javascript">                require(["plotly"], function(Plotly) {                    window.PLOTLYENV=window.PLOTLYENV || {};                                    if (document.getElementById("b3580bc2-bc0f-4667-82ce-41bf893bff79")) {                    Plotly.newPlot(                        "b3580bc2-bc0f-4667-82ce-41bf893bff79",                        [{"hovertemplate":"<b>%{hovertext}</b><br><br>Latitude=%{lat}<br>Longitude=%{lon}<br>Estimated Yearly Increase (C)=%{marker.color}<extra></extra>","hovertext":["AGARTALA","AGRA","AHMADABAD","AKOLA","AKOLA","ALLAHABAD","ALLAHABAD_BAMHRAULI","AMBALA","AMRITSAR","AURANGABAD_CHIKALTH","BALASORE","BANGALORE","BANGALORE_HINDUSTAN","BAREILLY","BEGUMPETOBSY","BELGAUM_SAMBRA","BHOPAL_BAIRAGARH","BHUBANESWAR","BHUJ_RUDRAMATA","BIKANER","BOMBAY_COLABA","BOMBAY_SANTACRUZ","CALCUTTA_ALIPORE","CALCUTTA_DUM_DUM","CHERRAPUNJI","CHERRA_POONJEE","CHITRADURGA","COIMBATORE_PEELAMED","CUDDALORE","CUTTACK","DALTONGANJ","DARBHANGA","DARJEELING","DEHRADUN","DIBRUGARH_MOHANBAR","DUMKA","DWARKA","GADAG","GANGANAGAR","GAUHATI","GAYA","GOA_PANJIM","GORAKHPUR","GUNA","GWALIOR","HISSAR","HONAVAR","IMPHAL","INDORE","JABALPUR","JAGDALPUR","JAIPUR_SANGANER","JAISALMER","JHARSUGUDA","JODHPUR","KAKINADA","KARAIKAL","KODAIKANAL","KOTA_AERODROME","KOZHIKODE","KURNOOL","LUCKNOW_AMAUSI","LUDHIANA","MACHILIPATNAM","MADRAS_MINAMBAKKAM","MANGALORE_BAJPE","MINICOY","MINICOYOBSY","MO_AMINI","MO_RANCHI","MUKTESWAR_KUMAON","NAGPUR_SONEGAON","NELLORE","NEW_DELHI_PALAM","NEW_DELHI_SAFDARJUN","NORTH_LAKHIMPUR","PAMBAN","PATIALA","PATNA","PBO_ANANTAPUR","PENDRA_ROAD","POONA","PORT_BLAIR","RAIPUR","RAJKOT","RAMGUNDAM","RATNAGIRI","SAGAR","SANDHEADS","SATNA","SHILONG","SHIMLA","SHOLAPUR","SILCHAR","SRINAGAR","SURAT","TEZPUR","THIRUVANANTHAPURAM","THIRUVANANTHAPURAM","TIRUCHCHIRAPALLI","TRIVANDRUM","UDAIPUR_DABOK","VARANASI_BABATPUR","VERAVAL","VISHAKHAPATNAM"],"lat":[23.883,27.1667,23.067,20.7,20.7,25.441,25.5,30.383,31.71,19.85,21.517,12.967,12.95,28.367,17.45,15.85,23.283,20.25,23.25,28.0,18.9,19.117,22.533,22.65,25.25,25.25,14.233,11.033,11.767,20.467,24.05,26.1667,27.05,30.317,27.483,24.267,22.3667,15.417,29.917,26.1,24.75,15.483,26.75,24.65,26.233,29.167,14.283,24.667,22.717,23.2,19.083,26.817,26.9,21.917,26.3,16.95,10.917,10.2333,25.15,11.25,15.8,26.75,30.9333,16.2,13.0,12.917,8.3,8.3,11.117,23.317,29.4667,21.1,14.45,28.567,28.583,27.233,9.267,30.333,25.6,14.583,22.767,18.533,11.667,21.217,22.3,18.767,16.983,23.85,20.85,24.567,25.6,31.1,17.667,24.82,34.083,21.2,26.617,8.467,8.483,10.767,8.5,24.617,25.45,20.9,17.717],"legendgroup":"","lon":[91.25,78.0333,72.633,77.033,77.067,81.735,81.9,76.767,74.797,75.4,86.933,77.583,77.633,79.4,78.47,74.617,77.35,85.833,69.667,73.3,72.8167,72.85,88.333,88.45,91.7333,91.73,76.433,77.05,79.767,85.933,84.067,85.9,88.27,78.033,95.017,87.25,69.0833,75.633,73.917,91.583,84.95,73.817,83.367,77.317,78.25,75.733,74.45,93.9,75.8,79.95,82.033,75.8,70.917,84.083,73.017,82.233,79.833,77.4667,75.85,75.783,78.067,80.883,75.8667,81.15,80.183,74.883,73.15,73.0,72.733,85.317,79.65,79.05,79.983,77.117,77.2,94.117,79.3,76.467,85.1,77.633,81.9,73.85,92.717,81.667,70.783,79.433,73.333,78.75,88.25,80.833,91.89,77.167,75.9,92.83,74.833,72.833,92.783,76.95,76.95,78.717,77.0,73.883,82.867,70.367,83.233],"marker":{"color":[-0.0077,-0.1048,0.0134,0.0025,-0.0048,-0.0294,-0.0146,0.1595,-0.0043,0.0118,-0.0043,0.031,0.0034,-0.0164,0.0097,-0.0081,-0.0166,-0.0114,0.0792,0.0221,0.0124,0.0371,-0.0075,-0.0151,0.0479,-0.0774,0.012,0.0299,0.0207,0.0734,-0.0038,-0.0567,-0.0401,0.0543,0.0525,-0.0965,0.022,0.0068,0.0333,0.0117,-0.0183,0.0231,0.0026,0.0113,-0.0174,-0.0012,-0.0706,0.0753,0.0088,-0.0195,-0.0014,0.0088,0.0126,-0.015,0.0188,0.0295,-0.0076,0.1236,-0.0147,0.031,0.0243,-0.0397,0.1486,0.0103,0.0243,0.0205,0.0248,0.0111,-0.0461,0.0105,0.029,-0.0182,0.0217,0.0063,-0.0012,0.0945,0.0232,-0.0083,-0.0211,0.0206,0.0034,-0.0007,0.0287,0.0074,0.0175,-0.0064,0.002,0.0084,-0.0536,-0.02,0.0114,0.0093,0.0015,0.0161,0.0584,0.0257,0.0415,0.0083,0.0205,0.0098,0.0234,0.1374,-0.0123,0.0299,-0.0337],"coloraxis":"coloraxis"},"mode":"markers","name":"","showlegend":false,"subplot":"mapbox","type":"scattermapbox"}],                        {"template":{"data":{"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"heatmapgl":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmapgl"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"#E5ECF6","showlakes":true,"showland":true,"subunitcolor":"white"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"bgcolor":"#E5ECF6","radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","gridwidth":2,"linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white"},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","gridwidth":2,"linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white"},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","gridwidth":2,"linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"bgcolor":"#E5ECF6","caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","zerolinewidth":2}}},"mapbox":{"domain":{"x":[0.0,1.0],"y":[0.0,1.0]},"center":{"lat":21.212784761904757,"lon":79.77494285714283},"zoom":2.5,"style":"carto-positron"},"coloraxis":{"colorbar":{"title":{"text":"Estimated Yearly Increase (C)"}},"colorscale":[[0.0,"rgb(12,51,131)"],[0.25,"rgb(10,136,186)"],[0.5,"rgb(242,211,56)"],[0.75,"rgb(242,143,56)"],[1.0,"rgb(217,30,30)"]],"cmin":-0.17,"cmax":0.17},"legend":{"tracegroupgap":0},"title":{"text":"Yearly Increases of Temperature in India for January, years 1980-2020"},"height":300,"margin":{"r":0,"t":40,"l":100,"b":0}},                        {"responsive": true}                    ).then(function(){
                             
 var gd = document.getElementById('b3580bc2-bc0f-4667-82ce-41bf893bff79');
@@ -362,8 +376,8 @@ if (outputEl) {{
                         })                };                });            </script>        </div>
 </div>
 </div>
-<div class="cell" data-execution_count="5">
-<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">## Philippines GeoMap Climate Plot, 1970-2010 ##</span></span>
+<div id="031d2f1b" class="cell" data-execution_count="5">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="co">## Philippines GeoMap Climate Plot, 1970-2010 ##</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>geomap <span class="op">=</span> temperature_coefficient_plot(<span class="st">"Philippines"</span>,<span class="dv">1970</span>,<span class="dv">2010</span>,<span class="dv">5</span>,<span class="dv">10</span>,</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>                            title <span class="op">=</span> <span class="st">"Yearly Increases of Temperature in the Philippines for May, years 1970-2010"</span>,</span>
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>                            zoom <span class="op">=</span> <span class="fl">2.5</span>,</span>
@@ -371,9 +385,8 @@ if (outputEl) {{
 <span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>                            range_color<span class="op">=</span>[<span class="op">-</span><span class="fl">.17</span>,<span class="fl">.17</span>])</span>
 <span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>write_html(geomap,<span class="st">"ph-1970-2010.html"</span>)</span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>geomap.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>geomap.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
-
 <div>                            <div id="31bac63b-107f-4272-b1bd-9f305713151f" class="plotly-graph-div" style="height:300px; width:100%;"></div>            <script type="text/javascript">                require(["plotly"], function(Plotly) {                    window.PLOTLYENV=window.PLOTLYENV || {};                                    if (document.getElementById("31bac63b-107f-4272-b1bd-9f305713151f")) {                    Plotly.newPlot(                        "31bac63b-107f-4272-b1bd-9f305713151f",                        [{"hovertemplate":"<b>%{hovertext}</b><br><br>Latitude=%{lat}<br>Longitude=%{lon}<br>Estimated Yearly Increase (C)=%{marker.color}<extra></extra>","hovertext":["ALABAT","APARRI","BAGUIO","BAGUIO_PHILIPPINES","BALER","BASCO","BASCO_RADAR","BOGO_MEDELLIN_CEBU","CABANATUAN","CAGAYAN_DE_OR","CALAPAN","CALAYAN","CASIGURAN","CATARMAN","CATBALOGAN","CEBU","CORON","CUBI_POINT_NF","CUYO","DAET","DAGUPAN","DANIEL_Z_ROMUALDEZ","DAVAO_CITY","DIPOLOG","DUMAGUETE","GEN_SANTOS","HAWAIIAN_PHILCOSIL","HINATUAN","IBA","ILOILO","INFANTA","ITBAYAT","JOLO","LAOAG","LEGASPI","LUMBIA_AIRPORT","LUZON_CLARK_AFB","MACTAN_CEBU_INTL","MALAYBALAY","MANILA","MANILA_INT_AIRPORT","MASBATE","MA_AO_BAGO_NEGOCC","NINOY_AQUINO_INTERN","PHILIP_MANOLO_FORTB","PUERTO_PRINCE","ROMBLON","SAN_FRANCISCO","SCIENCE_GARDEN","SURIGAO","TACLOBAN","TAGBILARAN","TAYABAS_QUEZON","TUGUEGARAO","UPLAND_GRANT_LAMB","VICTORIAS_NEGOCC","VIGAN","VIRAC","ZAMBOANGA"],"lat":[14.08,18.367,16.375,16.4,15.77,20.451,20.433,11.13,15.467,8.48,13.42,19.27,16.28,12.48,11.78,10.3,12.0,14.8,10.85,14.13,16.083,11.228,7.07,8.6,9.3,6.117,10.8,8.367,15.33,10.7,14.75,20.8,6.05,18.183,13.133,8.417,15.1833,10.308,8.15,14.55,14.5,12.37,10.48,14.517,8.37,9.75,12.58,13.37,14.633,9.8,11.3,9.664,14.0333,17.638,6.7,10.9,17.555,13.576,6.9],"legendgroup":"","lon":[122.02,121.633,120.62,120.6,121.57,121.98,121.967,123.97,120.95,124.63,121.18,121.47,122.12,124.63,124.88,123.9,120.2,120.2667,121.03,122.98,120.35,125.028,125.6,123.35,123.3,125.183,122.97,126.333,119.97,122.567,121.65,121.85,121.05,120.533,123.733,124.617,120.55,123.979,125.08,120.9833,121.0,123.62,122.95,121.0,124.83,118.73,122.27,122.52,121.017,125.5,125.0,123.853,121.5833,121.731,122.05,123.07,120.356,124.206,122.067],"marker":{"color":[0.0074,-0.0021,0.0092,0.0008,0.25,0.0125,-0.541,-0.02,0.0076,0.0244,0.0,0.031,-0.0133,0.0122,-0.0021,0.0824,-0.0186,0.0084,-0.091,0.008,0.0218,0.0214,0.0262,0.6,0.0124,0.0129,-0.017,0.0038,0.0109,0.0053,0.0042,0.0257,-0.059,0.0077,0.0096,-0.1349,0.086,0.0098,-0.03,-0.0028,0.0236,-0.0091,0.19,0.0182,-0.125,0.0036,-0.0288,0.235,0.0123,0.0237,0.0193,0.0174,-0.0078,0.0224,0.015,0.103,0.017,0.0114,0.0084],"coloraxis":"coloraxis"},"mode":"markers","name":"","showlegend":false,"subplot":"mapbox","type":"scattermapbox"}],                        {"template":{"data":{"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"heatmapgl":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmapgl"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"#E5ECF6","showlakes":true,"showland":true,"subunitcolor":"white"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"bgcolor":"#E5ECF6","radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","gridwidth":2,"linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white"},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","gridwidth":2,"linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white"},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","gridwidth":2,"linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"bgcolor":"#E5ECF6","caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","zerolinewidth":2}}},"mapbox":{"domain":{"x":[0.0,1.0],"y":[0.0,1.0]},"center":{"lat":12.779976271186442,"lon":122.51908983050849},"zoom":2.5,"style":"carto-positron"},"coloraxis":{"colorbar":{"title":{"text":"Estimated Yearly Increase (C)"}},"colorscale":[[0.0,"rgb(12,51,131)"],[0.25,"rgb(10,136,186)"],[0.5,"rgb(242,211,56)"],[0.75,"rgb(242,143,56)"],[1.0,"rgb(217,30,30)"]],"cmin":-0.17,"cmax":0.17},"legend":{"tracegroupgap":0},"title":{"text":"Yearly Increases of Temperature in the Philippines for May, years 1970-2010"},"height":300,"margin":{"r":0,"t":40,"l":100,"b":0}},                        {"responsive": true}                    ).then(function(){
                             
 var gd = document.getElementById('31bac63b-107f-4272-b1bd-9f305713151f');
@@ -401,8 +414,8 @@ if (outputEl) {{
                         })                };                });            </script>        </div>
 </div>
 </div>
-<div class="cell" data-execution_count="6">
-<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co">## Russia GeoMap Climate Plot, 1990-2020 ##</span></span>
+<div id="448d0432" class="cell" data-execution_count="6">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co">## Russia GeoMap Climate Plot, 1990-2020 ##</span></span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>geomap <span class="op">=</span> temperature_coefficient_plot(<span class="st">"Russia"</span>,<span class="dv">1990</span>,<span class="dv">2020</span>,<span class="dv">10</span>,<span class="dv">50</span>,</span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>                            title <span class="op">=</span> <span class="st">"Yearly Increases of Temperature in Russia for October, years 1990-2020"</span>,</span>
 <span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>                            zoom <span class="op">=</span> <span class="fl">1.0</span>,</span>
@@ -410,9 +423,8 @@ if (outputEl) {{
 <span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>                            range_color<span class="op">=</span>[<span class="op">-</span><span class="fl">.17</span>,<span class="fl">.17</span>])</span>
 <span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>write_html(geomap,<span class="st">"ru-1990-2020.html"</span>)</span>
-<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>geomap.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>geomap.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
-
 <div>                            <div id="c6f48ea6-4bb6-4f60-a5b0-6c12ef83cfc6" class="plotly-graph-div" style="height:300px; width:100%;"></div>            <script type="text/javascript">                require(["plotly"], function(Plotly) {                    window.PLOTLYENV=window.PLOTLYENV || {};                                    if (document.getElementById("c6f48ea6-4bb6-4f60-a5b0-6c12ef83cfc6")) {                    Plotly.newPlot(                        "c6f48ea6-4bb6-4f60-a5b0-6c12ef83cfc6",                        [{"hovertemplate":"<b>%{hovertext}</b><br><br>Latitude=%{lat}<br>Longitude=%{lon}<br>Estimated Yearly Increase (C)=%{marker.color}<extra></extra>","hovertext":["ABAKANHAKASSKAJA","ABRAMOVSKIJ_MAJAK","ACHINSK","ADLER","AGATA","AGINSKOE","AGINSKOE","AGZU","AJAN","AKHTY","AKJAR","AKSA","AKSAKOVO","AK_BULAK","ALATYR","ALAZEYA","ALDAN","ALEJSKAJA","ALEKSANDROVSKIJ_ZAV","ALEKSANDROVSKOE","ALEKSANDROVSK_SAHALINSKIJ","ALEKSANDROV_GAJ","ALTAJ","AMDERMA","AMGA","AMGUEMA","ANADYR","ANAPA","ANNA","ANTIPAJUTA","ANUCINO","APUKA","ARHANGELSK","ARHARA","ARKA","ARMAVIR","ARTEMOVSK","ARZAMAS","ASKINO","ASTRAHANKA","ASTRAKAN","ATKA","BABAEVO","BABUSKIN","BAEVO","BAGDARIN","BAJANDAJ","BAJKIT","BAKALY","BAKCHAR","BALAGANSK","BALASHOV","BALKARKAY","BARABINSK","BARGUZIN","BARGUZINSKIJ_ZAPOVEDNIK","BARNAUL","BATAMAJ","BEJA","BELOGORKA","BELOGORSK","BELOZERSK","BELYJ","BELY_ISLAND","BEREZOVO","BEREZOVO_1","BERINGOVSKAJA","BEZECK","BEZENCHUK","BIJSK_ZONALNAJA","BIKIN","BIROBIDZHAN","BIRSK","BISER","BLAGOVESCENSK","BODAJBO","BOGORODITSKOYE_FENINO","BOGORODSKOE","BOGOTOL","BOGUCANY","BOGUCAR","BOKOVSKAJA","BOL'SIE_UKI","BOLOGOE","BOLOTNOE","BOLSHAJA_MURTA","BOLSHERECHE","BOLSHERECK","BOLSHOE_GOLOUSTNOE","BOLSHOJ_USHKANIJ_OSTROV","BOLSHOYE_SAVINO","BOLSOY_SANTAR","BOMNAK","BOR","BORZJA","BRATOLJUBOVKA","BRATSK","BREDY","BRJANSK","BROHOVO","BUDENNOVSK","BUGULMA","BUGURUSLAN","BUHTA_AMBARCIK","BUHTA_PROVIDENJA","BUJ","BURUKAN","BUYNAKSK","BUZULUK","CAKIR","CAPE_KIGILYAKH","CAPE_VASILEVA","CEKUNDA","CELINA","CEMAL","CENTRALNYJ_RUDNIK","CEREPOVEC","CERLAK","CERNUSKA","CERTKOVO","CHAINGDA","CHANY","CHARA","CHELJABINSK_BALANDI","CHERDYN","CHERNISHEVSKIJ","CHERNJAEVO","CHERNYSHEVSK","CHERSKIJ","CHERVJANKA","CHITA","CHOKURDAH","CHUMPURUK","CIMLJANSK","CJULBJU","CUGUEVKA","CULMAN","CULPANOVO","CULYM","CURAPCA","DALNERECHENSK","DANILOVKA","DARPIR","DEBESSY","DEMJANSKOE","DEPUTATSKIJ","DERBENT","DIKSON","DIVNOE","DOLINOVKA","DOMBAROVSKIJ","DUDINKA","DUKI","DUNWAY_ISLAND","DUVAN","DVINSKIJ_BEREZNIK","DZALINDA","DZALINDA_1","DZANA","DZAORE","DZARDZAN","DZERZHINSKOE","DZHIKIMDA","EGVEKINOT","EKATERINBURG","EKATERINO_NIKOLSKOE","EKIMCHAN","ELABUGA","ELATMA","ELEC","ELEZKAJA","ELISTA","EL_TON","EMECK","ENISEJSK","ENMUVEEM","ERBOGACEN","ERMAKOVSKOE","EROFEJ_PAVLOVIC","ERSHOVO","ERSOV","ERZIN","ESSO","FROLOVO","GAJNY","GAR","GARI","GAVRIILA_BUHTA","GDOV","GELENDZIK","GEYBERGA_ISLAND","GIGANT","GLAZOV","GMO_IMEKFEDOROVA","GOGLAND","GOR'KIJ","GORBICA","GORIN","GORJACINSK","GORODOVIKOVSK","GOTNJA","GRIDINO","GROZNYJ","GUDERMES","GUGA","GUS'_HRUSTAL'NYJ","GVASJUGI","HABAROVSK","HADAMA","HALESOVAJA","HAMAR_DABAN","HANTY_MANSIJSK","HATANGA","HATYRKA","HATYRYK_HOMO","HILOK","HOLM","HOLMOGORY","HOLMSK","HOMUTOVO","HORINSK","HOSEDA_HARD","HULARIN","HUZIR","ICA","IDRINSKOE","IGARKA","IGNASINO","IKA","IKEJ","ILIRNEJ","ILIRNEJ","ILYINSKIY","IMEKFEDOROVABOLVANSKII_NOS","IMYUA_HABAROVA","IM_POLINY_OSIPENKO","INDIGA","INGA","INZA","IRAEL","IRBEJSKOE","IRKUTSK","ISCHIM_AMSG","ISILKUL","ISIT","IVDEL","IVOLGINSK","IZEVSK","JAKUTSK","JALTUROVOSK","JANAUL","JANISKOSKI","JANOV_STAN","JARANSK","JARCEVO","JARENSK","JASKUL","JOSKAR_OLA","JUBILEJNAJA","JUR'EVEC","JUZHNO_KURILSK","JUZHNO_SAHALINSK","JUZHNO_SUHOKUMSK","KABANSK","KACUG","KAJLASTUJ","KALAC","KALACINSK","KALAKAN","KALGACHIKHA","KALININGRAD","KALUGA","KAMENNAJA_STEP","KAMENSKOE","KAMENSK_SAHTINSKIJ","KAMEN_NA_OBI","KAMYSIN","KAMYSLOV","KANDALAKSA","KANEVKA","KANIN_NOS","KANKU","KANSK","KARAFTIT","KARAM","KARASUK","KARA_TJUREK","KARGASOK","KARGOPOL","KARYMSKAJA","KASHKARANTSY","KASIN","KASIRA","KASPIYSKIY","KATYLGA","KAZACHINSKOE","KAZAN","KEDON","KEM","KEMCHUG","KEMEROVO","KEMEROVO","KEM_PORT","KHARASOVOY","KILEER","KILMEZ","KINGISEPP","KIRENSK","KIROV","KIROVSKIJ","KIRS","KIRSANOV","KISLOKAN","KISLOVODSK","KJAHTA","KJUSJUR","KLJUCHI","KLYUCHI","KOCHKI","KOCUBEJ","KOIGORODOK","KOJNAS","KOLBA","KOLGUEV_SEVERNYI","KOLOMNA","KOLOSOVKA","KOLPASEVO","KOLYMSKAYA","KOLYVAN","KOMMUNAR","KOMSOMOLSK_NA_AMURE","KONDOMA","KONSTANTINOVKA","KON_KOLODEZ","KORF","KORKODON","KOSCH_AGACH","KOSLAN","KOSTROMA","KOTEL'NIKOVO","KOTLAS","KOVDA","KOVDOR","KOZ_MODEM_JANSK","KRASNAJA_GORA","KRASNAJA_POLJANA","KRASNODAR","KRASNOJARSK","KRASNOOZERSK","KRASNOSHELYE","KRASNOSLOBODSK","KRASNOUFIMSK","KRASNYE_BAKI","KRASNYJ_CHIKOJ","KRASNYJ_JAR","KRESCHENKA","KREST_HALDZHAY","KROPACEVO","KROPOTKIN","KUDYMKAR","KUMENY","KUMINSKAYA","KUPINO","KUR","KURGAN","KURILSK","KURSK","KUSHNARENKOVO","KUZEDEEVO","KYRA","KYSTOVKA","KYZYL","KYZYL_OZEK","LARYAK","LENSK","LERMONTOVKA","LESUKONSKOE","LEUSI","LIPECK","LITKE","LIVNY","LJUBAN","LOKSAK","LOSINOBORSKOE","LOVOZERO","LUKOJANOV","MACHA","MAGADAN","MAGDAGACI","MAGNITOGORSK","MAHACKALA","MAJKOP","MAJSK","MAKSATIHA","MAKSIMOVO","MAKUSCHINO","MALIYE_KARMAKULY","MALYE_DERBETY","MAMA","MAMAKAN","MANGUT","MARIINSK","MARKOVO","MARRE_SALE","MASLJANINO","MATUA","MAZANOVO","MEDVEZEGORSK","MELEUZ","MELNICHNOE","MEZEN","MICURINSK","MINERAL_NYE_VODY","MINUSINSK","MIRNYJ","MOGOCA","MOGZON","MOLCHANOVO","MONCEGORSK","MONDY","MOROZOVSK","MORSANSK","MOSCOW","MOSKALVO","MOSKVA","MOSKVA_DOLGOPRUDNYJ","MOSTAKH_ISLAND","MOZAJSK","MOZDOK","MUDJUG","MUGUR_AKSY","MURMANSK","MUZI","MYS_ALEVINA","MYS_BILLINGSA","MYS_KAMENNYJ","MYS_KONSTANTINOVSKII","MYS_KONUSIN","MYS_KRILON","MYS_LOPATKA","MYS_MIKULKIN","MYS_SHMIDTA","MYS_TERPENIJ","MYS_UELEN","MYS_VANKAREM","MYS_ZELANIJA","NACHIKI","NADYM","NAGORNYJ","NAGURSKOYE","NAJAHAN","NAKANNO","NALCIK","NAPAS","NARJAN_MAR","NARVA_JOESUU","NAZIMOVO","NAZYVOEVSK","NELKAN","NENASTNAJA","NEOZHIDANNYJ","NERCHINSKIJ_ZAVOD","NEVELSK","NEVINNOMYSSK","NIKOLAEVSKOE","NIKOLAEVSK_NA_AMURE","NIKOLO_POLOMA","NIKOLSK","NIKOLSKOYE_BERINGA_OSTROV","NIZHNEANGARSK","NIZHNEUDINSK","NIZHNE_TAMBOVSKOE","NIZHNYAYA_PESHA","NIZHNYJ_TAGIL","NIZHNY_CHIR","NIZNIJ_NOVGOROD","NJAKSIMVOL","NJANDOMA","NJURBA","NOGLIKI","NOLINSK","NORSK","NOVGOROD","NOVOBIRILYUSSY","NOVOKUZNETSK","NOVOSELENGINSK","NOVOSIBIRSK","NOVOUZENSK","NOVY_PORT","NOZOVKA","NYDA","OBJACEVO","OBLUCE","ODESSKOE","OGURCOVO","OHANSK","OHONY","OHOTSK","OHOTSKIJPEREVOZ","OJMJAKON","OKTJABRSKIJ_GORODOK","OKTYABR_SKOYE","OKUNEV_NOS","OLA","OLEKMINSK","OLENEK","OLENJA_RECHKA","OLONEC","OLOVJANNAJA","OMOLON","OMSK","OMSUKCHAN","ONEGA","ONGUDAJ","OPARINO","ORDYNSKOE","OREL","ORENBOURGTCHKALOV","ORENBURG","ORLIK","ORLINGA","OSSORA","OSTASKOV","OSTROVNOE","OSTROV_AION","OSTROV_ANDREYAFORMER","OSTROV_CHETYREHSTOL","OSTROV_GOLOMJANNYJ","OSTROV_ISACHENKO","OSTROV_KOTELNYJ","OSTROV_PRAUDY","OSTROV_PREOBRAZENIJ","OSTROV_RUDOLFA","OSTROV_SOSNOVEZ","OSTROV_UEDINENIJA","OSTROV_VILKITSKOVO","OSTROV_VIZE","OSTROV_VRANGELJA","OZERNAJA","PADANY","PADUN","PALLASOVKA","PAMJATNAJA","PARTIZANSK","PAVELETZ","PECHORA","PENZA","PERELYUB","PERESLAVL_ZALESSKIJ","PEREVOZ","PERM","PERVOMAJSKOE","PETROPAVLOVSK","PETROPAVLOVSK_KAMCHATSKIJ","PETROVSKIJ_ZAVOD","PETROZAWODSK","PETRUN","PEVEK","PILVO","PINEGA","PIROVSKOE","PITLYAR","PJALICA","PJATIGORSK","PLAVSK","POGIBI","POGRANICHNOE","POGRANICHNYJ","POJARKOVO","POKROVSKAJA","POLAR_GMO_IMETKRENKELJ","POLJARNOE","POLTAVKA","POLTAVKA","POLUJ","PONYRI","PORETSKOYE","PORONAJSK","POSET","PREOBRAZENKA","PREOBRAZHENIE","PRIARGUNSK","PRIMORSKO_AHTARSK","PSKOV","PUDINO","PUDOZ","PUSKINSKIE_GORY","RAZNAVOLOK","RA_IZ","REBOLY","REBRIHA","REMONTNOE","RJAZAN","RJAZSK","RODINO","ROMANOVKA","ROSLAVL","ROSTOSHI","ROSTOV","ROSTOV_NA_DONU","RUBCOVSK","RUDNAJA_PRISTAN","RUDNYA","RUSSKAJA_POLJANA","RUSSKAYA_GAVAN","RUSSKIJ","RYBINSK","RYLSK","RZEV","SAIM","SAKUN'JA","SALEKHARD","SAMARA","SAMARY","SANGARY","SAR'JA","SARANSK","SARAN_PAUL","SARAPUL","SARATOW","SARGATSKOE","SARYG_SEP","SASKYLAH","SEGEN_KYUEL","SEGEZA","SEJMCHAN","SEKTAGLI","SELAGONCY","SELEMDZA","SEMJACHIK","SERAFIMOVIC","SERBAKUL","SERGAC","SERNOVODSK","SEROV","SEVERNOE","SEVERO_ENISEJSK","SEVERO_KURIL'SK","SEYAHA","SHADRINSK","SHADZHATMAZ","SHALAUROVA_MYS","SHELIHOVO","SHENKURSK","SHILKA","SIDOROVSK","SIMANOVSK","SIMUSIR","SIRA","SKOVORODINO","SLAVGOROD","SMIDOVICH","SMOLENSK","SOBOLEVO","SOFIJSKIJ_PRIISK","SOJNA","SOLEKUL","SOLJANKA","SOLNETHNAYA","SOLONESHNOE","SOPOCHNAYA_KARGA","SOROCINSK","SORTAVALA","SOSNOVKA","SOSNOVKA_1","SOSNOVO_OZERSKOE","SOSUNOVO","SOSVA","SOTCHI","SOVETSKAJA_GAVAN","SPAS_DEMENSK","SREDHEKOLYMSK","SREDNEKAN","SREDNIJ_KALAR","SREDNJAJA_OLEKMA","SREDNY_VASJUGAN","SRETENSK","STARAJA_RUSSA","STARITSA","STARYJ_OSKOL","STAVROPOL_AMSG","STERLEGOVA","STERLITAMAK","STPETERSBURG_VOEJKOVO","STRELKA","STRELKA_CHUNJA","ST_PETERSBURG","SUHAJA","SUHANA","SUHINICI","SUHOBUZIMSKOE","SULAK","SUMIHA","SUNTAR","SURA","SURGUT","SUSUMAN","SUTUR","SVERDLOVSK","SVETLOGRAD","SVETLOLOBOVO","SVIJAGINO","SVOBODNYJ","SVYATOY_NOS_CAPECLOSED","SYKTYVKAR","SYM","SYTOMINO","SYZRAN","TAGANROG_LIGHTHOUSE","TAJGA","TAJGONOS","TAJSHET","TAKSIMO","TALON","TAMBOV","TANGUJ","TANHOJ","TARA","TARKO_SALE","TASEEVO","TASTYP","TATARSK","TAUROVO","TAZOVSKOE","TEGJULTJA","TEGJULTJE_TERDE","TEMNIKOV","TERIBERKA","TERNEJ","TERPJAJ_TUMSA","TEVRIZ","TIHORECK","TIHVIN","TIKSI","TIMIRYAZEVSKIJ","TIMOVSKOE","TIRKA","TISUL","TIVJAKU","TJUHTET","TJUKALINSK","TOBOLSK","TOGUCHIN","TOKO","TOLKA","TOMMOT","TOMPA","TOMPO","TOMSK","TOORA_HEM","TOROPEC","TOT_MA","TROICKIJ_PRIISK","TROICKOE","TROICKO_PECHERSKOE","TROITSK","TROYNOY_ISLAND","TRUBCEVSK","TUAPSE","TUKAN","TULA","TULUN","TUMNIN","TUNGOKOCEN","TUNKA","TURA","TURCASOVO","TURIJ_ROG","TURINSK","TUROCAK","TURUHANSK","TUTONCHANY","TVER","TYNDA","TYUMEN_AMSG","TYUMYATI","T_ULENIY_OSTROV","UAKIT","UCHUR","UDSKOE","UEGA","UFA","UGLEGORSK","UGUT","UHTA","UJAR","UKHTA_KALEVALA","ULAN_UDE","ULETY","ULYANOVSK","UMBA","URJUPINO","URJUPINSK","URMI","URUP","UST'OLENEK","UST'_KAMO","USTORDYNSKIJ","UST_BARGUZIN","UST_CHARKY","UST_HAIRYUZOVO","UST_ILIMSK","UST_ISIM","UST_JUDOMA","UST_KAMCHATSK","UST_KARENGA","UST_KOKSA","UST_KULOM","UST_MAJA","UST_MOMA","UST_NERA","UST_NJUKZHA","UST_OLOJ","UST_OZERNOE","UST_SUGOR","UST_TZILMA","UST_UMALTA","UST_USA","UST_VOJAMPOLKA","UST_VUM","USUGLI","UYBAT","UZUR","VAJDA_GUBA","VALUJKI","VANAVARA","VANZIL_KYNAK","VELIKIE_LUKI","VELIKIJ_USTJUG","VELSK","VERESCAGINO","VERHNEE_DUBROVO","VERHNEE_PENZINO","VERHNEIMBATSK","VERHNIJ_BASKUNCAK","VERHNIJ_UFALEJ","VERHNJAJA_GUTARA","VERHNJAJA_TOJMA","VERHNJAJA_TOM","VERHOJANSK","VERHOTURE","VERHOYANSKIJPEREVOZ","VERKHNEURALSK","VESELAJA_GORKA","VESLJANA","VETLUGA","VIKULOVO","VILJUJSK","VINNICY","VITIM","VJATSKIE_POLJANY","VJAZMA","VLADIKAVKAZ","VLADIMIR","VLADIVOSTOK","VOLCIHA","VOLGOGRAD","VOLOCHANKA","VOLOGDA","VOLSHSKIY_GMO","VORKUTA","VOROGOVO","VORONCOVKA","VORONEZ","VOSTOCHNAJA","VOZEGA","VYBORG","VYSNIJ_VOLOCEK","VYTEGRA","YAJLJU","YARKOVO","YEKIMTSEVO_KOLOGRIV","YELABUGA","YUGARENOK","YUIL'SK","YUSTA","ZAMETCHINO","ZAMOKTA","ZAVITAJA","ZDVINSK","ZEJA","ZELENCHUKSKAJA","ZERDEVKA","ZHIGALOVO","ZHIGANSK","ZHIZHGIN_MAYAK","ZILAIR","ZILOVO","ZIMA","ZIMNEGORSKIJ_MAJAK","ZLATOUST","ZMEINOGORSK","ZOHOVA_ISLAND","ZOLOTOJ","ZUKOVKA","ZVERINOGOLOVSKAJA","ZYRJANKA"],"lat":[53.77,66.383,56.28,43.433,66.8797,51.1,55.25,47.6,56.45,41.47,51.867,50.267,54.0,51.0,54.817,70.6667,58.6167,52.517,50.917,60.4331,50.9,50.15,60.333,69.75,60.9,67.0,64.7831,44.9,51.483,69.08,43.967,60.43,64.5,49.4167,60.083,44.9831,54.361,55.367,56.083,44.717,46.2831,60.85,59.4,51.72,53.267,54.47,53.1,61.6667,55.183,57.0,54.0,51.55,70.08,55.3331,53.6167,54.33,53.4331,63.517,53.05,59.4,50.917,60.033,55.85,73.33,63.93,63.4,63.05,57.8,53.0,52.68,46.8,48.733,55.417,58.5167,50.25,57.85,51.17,52.38,56.233,58.3831,49.933,49.217,56.933,57.9,55.67,56.9,56.1,52.83,52.03,53.85,57.915,54.83,54.7167,61.6,50.4,50.783,56.28,52.43,53.33,59.65,44.8,54.583,53.617,69.62,64.4167,58.483,53.05,42.82,52.817,50.43,73.333,50.017,50.8667,46.55,51.433,55.217,59.25,54.167,56.5,49.4,62.283,55.283,56.9,55.3,60.4,63.03,52.78,52.533,68.75,57.65,52.0831,70.6167,64.23,47.63,57.767,44.15,56.8331,54.5,55.1,62.033,45.8667,50.367,64.167,57.63,59.6,69.33,42.07,73.5,45.917,55.12,50.75,69.4,51.717,73.9,55.7,62.867,53.5,70.1297,55.33,52.7,68.73,56.85,59.02,66.3497,56.8331,47.7331,53.0831,48.82,54.95,52.633,67.05,46.32,49.1,63.483,58.45,66.3797,61.2667,53.3,53.967,57.12,51.33,50.27,55.9,49.8,60.283,52.567,59.433,62.4,58.7,44.567,77.617,46.52,58.133,77.72,60.08,56.217,53.1,51.2,52.983,46.067,50.8,65.9,43.35,43.4,52.7,55.6,47.667,48.5167,53.95,63.38,51.53,61.0167,71.9831,62.05,63.95,51.35,57.15,64.217,47.05,52.47,52.167,67.0831,51.417,53.2,55.5831,54.367,67.47,53.467,59.28,54.183,67.25,67.33,48.0,70.45,72.4,52.4167,67.7,52.97,53.85,64.52,55.633,52.2667,56.0994,54.9,60.8167,60.6831,51.75,56.8331,62.0167,56.683,56.3,69.0,65.98,57.37,60.25,62.167,46.2,56.6,70.77,57.333,44.0167,46.95,44.35,52.05,53.967,49.833,50.4,55.033,55.12,63.327,54.7167,54.57,51.05,62.4831,48.3,53.8,50.067,56.85,67.15,67.1297,68.65,57.65,56.2,54.2,55.15,53.7,50.0,59.05,61.5,51.633,66.337,57.35,54.833,45.4,59.067,56.32,55.7331,64.0,64.95,56.1,55.25,55.27,64.9831,71.1333,60.95,56.9,59.367,57.7667,58.6,45.083,59.33,52.667,63.58,43.9,50.3667,70.68,56.3167,52.25,54.3,44.4,60.45,64.75,55.083,69.53,55.1,56.45,58.3,68.73,55.3,54.333,50.533,52.867,49.6,52.15,60.35,64.75,50.0,63.45,57.7331,47.633,61.2331,66.7,67.5697,56.35,53.0,43.6,45.03,56.0331,53.967,67.37,54.4,56.65,57.133,50.37,46.53,55.85,62.8,55.0,45.433,58.983,58.1,58.717,54.367,49.933,55.4667,45.25,51.7667,55.1,53.3,49.5667,56.6,51.72,51.9,61.1,60.72,47.1,64.9,59.6167,52.7,53.95,52.433,59.35,54.733,58.433,68.0,55.0,59.933,59.55,53.467,53.35,42.9667,44.617,57.783,57.8,57.1,55.25,72.3794,47.933,58.317,57.82,49.7,56.217,64.6831,69.72,54.333,48.067,51.63,62.917,52.95,45.45,65.87,52.883,44.2,53.7167,62.5,53.75,51.733,57.583,67.967,51.683,48.35,53.45,55.8331,53.57,55.75,55.9167,71.533,55.5,43.733,64.849,50.37,68.9667,65.382,58.83,69.8797,68.4667,68.55,67.15,45.9,50.87,67.8,68.9,48.65,66.17,67.83,76.85,53.1,65.47,55.97,80.817,61.95,62.88,43.533,59.85,67.6331,59.467,59.5,55.567,57.65,54.75,53.28,51.32,46.67,44.633,58.567,53.15,58.35,59.53,55.2,55.78,54.8831,50.9,66.767,57.883,48.333,56.2667,62.43,61.7,63.283,51.92,57.55,52.35,58.517,56.969,53.817,51.1,55.083,50.4,67.6994,57.083,66.5997,60.367,49.0,54.2,54.9,57.717,58.567,59.3667,61.867,63.25,51.63,62.45,66.25,59.57,60.4,68.5,52.8,60.983,50.95,65.23,55.0167,62.5,63.9,50.75,59.9,54.367,52.933,51.8,51.6831,52.5,56.05,59.3,57.133,68.12,69.93,76.8,70.633,79.55,77.15,76.0,76.2667,74.667,81.8,66.48,77.5,73.5167,79.5,70.9831,51.483,63.27,68.6,50.05,56.02,43.15,53.7831,65.1167,53.13,51.9,56.7,59.0,58.0167,57.07,53.0833,52.9831,51.317,61.8167,66.43,69.7,50.05,64.7,57.633,65.833,66.183,44.09,53.65,52.22,50.4,44.4,49.617,61.483,80.6,69.2,44.033,54.367,66.033,52.32,55.18,49.2167,42.65,60.067,42.9,50.333,46.0331,57.8167,57.57,61.8,57.0,64.566,66.9,63.82,53.07,46.6,54.6,53.717,52.5,53.2,53.933,51.9,57.2,47.25,51.5,44.4,50.833,53.78,76.183,77.2,58.1,51.57,56.267,60.317,57.667,66.5294,53.25,57.35,63.967,58.367,54.133,64.28,56.47,51.5667,55.6,51.479,71.97,64.0,63.767,62.9167,50.433,66.25,53.133,54.1,49.567,54.633,55.533,53.9,59.6,56.35,60.38,50.68,70.167,56.08,43.73,73.18,60.72,62.1,51.867,66.5997,51.983,46.85,54.5,54.0,52.97,48.62,54.75,54.3,52.27,67.9,49.2,56.2,54.033,51.63,71.875,52.4,61.7167,51.15,53.1,52.53,46.533,63.65,43.58,49.0,54.417,67.45,62.45,55.87,55.43,59.2,52.2331,58.0,56.5,51.3,45.05,75.42,53.5994,59.95,58.083,61.7,59.9667,52.567,68.62,54.1,56.5,42.4,55.233,62.15,63.6,61.25,62.78,50.1,56.8,45.35,55.1,44.8,51.45,68.15,61.6667,60.35,61.3,53.183,47.2,56.07,60.68,55.95,56.38,59.77,52.7331,55.383,51.567,56.9,64.92,57.2,52.8,55.2,59.583,67.47,60.47,60.167,54.633,69.2,45.0,73.55,57.517,45.85,59.7,71.58,43.8833,50.7,54.5,55.75,48.6,56.533,55.867,58.15,55.233,56.28,63.98,58.95,55.117,63.95,56.5,52.47,56.48,59.97,54.6167,49.45,62.7,54.0994,75.952,52.6,44.1,53.9,54.233,54.6,49.65,53.533,51.73,64.2667,63.117,45.217,58.0994,52.267,65.7831,64.2,56.883,55.183,57.15,71.917,44.5,55.467,58.73,54.5,60.72,54.7167,49.07,60.5,63.55,55.8,65.2,51.8331,51.35,54.317,66.67,52.75,50.8,49.4,46.2,73.0,60.724,52.817,53.42,66.8,57.08,58.2,57.717,59.183,56.217,54.4,50.28,61.683,60.3831,66.45,64.566,56.58,66.55,58.88,64.266,65.4331,51.633,65.97,58.5,62.23,52.65,53.717,55.3,69.93,50.2,60.3331,60.35,56.35,60.8,61.083,58.083,56.7,64.22,63.15,48.2,56.083,54.22,62.233,51.35,67.5667,58.9,63.317,53.87,52.283,62.983,57.9,56.817,63.7831,60.633,59.45,56.2,55.167,43.05,56.117,43.8,52.017,48.783,70.97,59.3167,48.67,67.483,61.033,58.85,51.7,63.22,60.467,60.72,57.55,61.0167,51.8,57.417,58.82,55.77,59.77,63.667,47.117,53.5,52.767,50.117,54.7,53.7,43.87,51.833,54.8,66.7667,65.2,52.2,53.067,53.933,65.467,55.17,51.15,76.15,47.3167,53.533,54.467,65.73],"legendgroup":"","lon":[91.32,43.25,90.5,39.9,93.47,114.52,94.883,138.4,138.15,47.7294,58.183,113.267,54.2,55.6,46.583,154.15,125.0331,82.767,117.933,77.8667,142.1667,48.55,68.967,61.7,131.983,-178.9,177.5667,37.3,40.417,76.9,133.067,169.67,40.7331,130.0831,142.333,41.1167,93.435,43.783,56.583,132.067,48.05,151.767,35.9,105.85,80.767,113.58,105.53,96.3667,53.8,82.07,103.07,43.15,170.97,78.3667,109.6331,109.53,83.5167,129.483,90.917,30.1,128.467,37.783,32.95,70.0294,65.05,172.7,179.32,36.7,49.4,84.95,134.267,132.95,55.533,58.85,127.5,114.2331,37.35,140.47,89.583,97.45,40.567,41.833,72.667,34.1,84.4,93.133,74.633,156.3,105.42,108.58,56.021,137.53,128.8667,90.0167,116.5167,129.333,101.75,60.35,34.2297,154.27,44.1,52.8,52.45,162.3,-173.2333,41.533,136.033,47.12,52.217,103.6,139.917,155.4,132.25,41.05,86.0,87.65,37.967,74.8,56.133,40.2,119.85,76.6,118.2667,61.533,56.52,112.5,126.0,117.0,161.283,99.53,113.4831,147.8831,116.92,42.12,130.9,133.867,124.8667,50.4,80.967,132.6,133.733,44.117,148.033,53.82,69.283,139.6697,48.3,80.4,43.35,159.07,59.65,86.17,135.933,124.6,57.9,42.717,123.9,113.97,134.5,141.3,124.0,95.217,121.77,-179.1,60.6331,130.9667,132.983,135.88,41.7667,38.517,64.0697,44.3,46.9,41.8,92.15,173.33,108.0167,92.417,121.933,102.3,48.35,95.12,158.7,43.7,54.35,129.067,62.333,179.1,27.8,38.017,101.483,41.35,52.583,104.3,26.97,43.817,119.217,136.8,108.283,41.967,35.8164,34.8164,45.6831,46.1,137.533,40.65,136.183,135.1167,98.817,78.32,103.6,69.1167,102.4667,175.2,124.83,110.47,31.183,41.667,142.05,104.37,109.783,59.3831,135.083,107.333,155.5831,92.133,86.57,122.4,106.17,100.083,168.97,168.23,142.2164,59.08,126.35,136.5,48.77,101.98,46.4,55.4,95.467,104.35,69.43,71.25,125.3167,60.45,107.3,53.45,129.7167,66.35,54.9,28.8,84.27,47.92,90.233,49.117,45.4,47.9,136.22,43.117,145.8667,142.72,45.83,106.65,105.9,118.383,41.1,74.583,116.77,36.71,20.55,36.3697,40.7,166.2167,40.3,81.28,45.367,62.717,32.35,39.67,43.3,125.97,95.633,111.95,107.62,78.067,86.42,80.95,38.93,114.317,36.017,37.583,38.15,47.4,76.733,107.62,49.2,158.92,34.65,91.667,86.22,86.107,34.8164,66.8167,119.3,51.1,28.6,108.0667,49.6331,133.533,52.23,42.717,103.97,42.72,106.45,127.4,160.8331,79.183,80.5,46.55,50.97,47.65,93.367,49.08,38.7,73.65,82.8831,158.73,82.75,89.283,137.033,87.283,128.0,39.15,166.0,153.97,88.68,48.9,40.85,43.15,46.7167,32.883,30.45,46.57,31.6,40.2,39.15,92.75,79.233,37.03,43.8,57.7831,45.167,108.75,135.3,80.033,134.4,57.983,40.567,54.65,49.9,66.083,77.283,134.633,65.4,147.88,36.1667,55.4,87.2,111.9667,76.567,94.5,86.0,80.25,114.88,134.3,45.767,65.7167,39.517,140.33,37.6,31.233,130.449,89.367,35.033,44.5,117.6,150.7831,125.817,59.083,47.55,40.083,77.283,35.9,104.97,67.3,52.73,44.7,112.867,114.02,112.67,87.75,170.4167,66.8194,84.217,153.217,128.82,34.433,55.967,135.5,44.22,40.483,43.1,91.7,113.9,119.7331,112.0,83.783,32.883,100.983,41.867,41.8,37.6167,142.5,37.5667,37.5167,129.917,36.0,44.667,40.283,90.43,33.0497,64.717,151.35,175.77,73.5831,55.5,43.9,142.08,156.68,46.667,-179.3669,144.7297,-169.8,-175.8,68.55,157.7,72.67,124.88,47.417,158.967,108.43,43.633,81.95,53.0331,28.05,91.017,71.367,136.15,88.82,89.07,119.62,141.87,41.967,29.8,140.7164,43.383,45.45,165.98,109.55,99.0331,138.2164,47.783,60.067,43.117,44.0,60.8694,40.2,118.333,143.13,49.95,129.9167,31.25,90.681,86.883,106.65,82.9,48.1,72.9494,54.75,72.9,49.65,131.083,72.967,82.95,55.383,35.633,143.2164,135.5,143.15,45.45,66.05,52.583,151.28,120.4167,112.4331,93.23,32.983,115.583,160.53,73.3831,155.783,38.1167,86.133,48.3,81.95,36.0,55.1,55.1,99.8,105.83,163.17,33.117,164.17,167.98,110.8,162.483,90.62,82.2,137.87,94.2833,112.933,57.9667,40.68,82.2,75.7667,76.98,-178.4833,156.483,33.42,31.85,46.883,65.7,133.017,39.25,57.1,45.02,50.3,38.8,116.92,56.3,86.22,158.5833,158.65,108.867,34.2667,60.77,170.33,142.167,43.383,92.267,65.933,39.533,43.0,37.23,141.63,143.8,131.3831,128.65,129.15,58.0,33.4797,131.317,71.75,68.683,36.3164,46.33,143.1,130.8,107.967,133.9,119.067,38.15,28.3331,79.43,36.517,28.9,34.917,65.67,30.82,82.3,43.7,39.9,40.117,80.2,112.8,32.833,43.6,39.417,39.82,81.2167,135.9,44.567,73.88,63.567,96.4,38.7,34.68,34.317,64.217,46.633,66.5294,50.2167,58.217,127.467,45.533,45.233,60.88,53.73,46.0331,73.483,95.578,114.08,130.3,34.283,152.4167,131.017,114.28,133.967,159.98,42.75,72.433,45.5,51.3,60.533,78.35,93.03,156.13,72.517,63.63,42.67,143.2297,155.88,42.9,116.033,82.3,127.65,151.867,89.933,123.9667,78.65,133.83,32.0667,155.93,133.9797,44.1,138.1,95.3,108.267,84.32,82.706,53.1,30.7167,94.52,158.3,111.55,138.333,62.1,39.77,140.3,34.017,153.72,152.32,117.37,120.55,78.2,117.7,31.3,34.93,37.883,42.02,88.9,56.0,30.7,93.0,102.7,30.3,107.133,118.33,35.3164,93.283,46.25,63.317,117.65,45.6,73.5,148.17,132.1,60.6,42.85,90.8,133.1,128.116,39.82,50.8667,88.367,71.3,48.4,38.95,85.62,160.4,98.0,114.83,148.63,41.4667,101.033,105.117,74.3831,77.82,94.55,89.917,75.97,73.283,78.73,130.0,130.199,43.233,35.1,136.6,118.67,72.4,40.083,33.6,128.9197,131.9667,142.7164,107.133,88.32,137.05,89.317,72.2,68.25,84.4,131.13,82.08,126.3,109.75,135.87,84.9167,96.1,31.63,42.75,113.1331,136.567,56.2,61.5994,82.946,33.7997,39.1,57.4,37.617,100.63,140.083,115.617,102.53,100.2331,39.233,131.983,63.7,87.167,87.9331,93.78,35.867,124.667,65.5,123.567,47.5,113.617,130.62,134.4197,142.78,55.8331,142.03,74.02,53.817,94.333,31.17,107.6,112.467,48.333,34.33,120.033,42.0,133.233,150.5,119.867,97.514,104.767,109.02,136.68,156.7,102.75,57.683,135.15,162.467,116.5,85.62,53.683,134.4497,143.2297,143.2,121.48,159.42,87.75,57.617,52.2667,133.317,56.9194,159.17,50.42,115.167,90.367,89.817,31.98,38.1,102.2667,84.08,30.6167,46.3,42.067,54.683,61.1,164.23,87.95,46.7,60.3,96.97,45.017,130.43,133.4,60.7994,132.017,59.2,135.8,50.9,45.8,70.617,121.6167,34.783,112.5831,51.1,34.4,44.65,40.35,131.9331,80.367,44.346,94.5,39.9167,44.45,64.016,89.633,112.9,39.2167,139.6,40.2,28.8,34.567,36.45,87.6,67.083,44.32,52.0694,137.6697,69.6,46.3,42.62,109.967,129.467,78.667,127.3,41.57,41.483,105.1667,123.4,36.82,57.4,117.483,102.05,39.733,59.67,82.2,152.833,138.983,33.75,64.867,150.9],"marker":{"color":[-0.0038,0.0436,-0.0121,0.0334,0.1427,-0.0368,-0.0353,-0.0301,-0.0007,0.0092,-0.0364,-0.0288,-0.0289,-0.033,0.0097,0.6271,0.0041,-0.0163,-0.0685,0.0057,-0.0018,-0.0151,0.1829,0.1186,0.035,-1.5779,0.1291,0.032,0.182,0.1204,-0.0126,0.0497,0.0386,-0.0195,-0.0054,-0.0084,0.0728,0.2256,-0.0823,-0.0271,0.0011,-1.945,0.0237,-0.0104,-0.0273,-0.02,0.0007,-0.0363,0.037,-0.0303,0.0116,0.0101,-0.0047,-0.0383,-0.0073,0.0072,-0.019,0.0864,-0.1871,0.0329,-0.096,0.0267,0.0291,0.2161,0.0454,-1.036,0.1023,0.189,-0.0054,-0.0319,-0.0228,-0.0155,0.0105,0.0017,-0.0064,-0.0743,0.028,-0.0205,0.0294,-0.0089,-0.0042,-0.1001,-0.0384,0.0106,-0.0297,0.0003,-0.0499,0.0078,0.0096,0.0013,-0.0021,-0.0135,-0.0179,0.0144,-0.0196,-0.0584,0.0014,-0.0581,0.0109,-0.0138,-0.0082,-0.0555,0.1808,0.173,0.1192,0.0214,-0.0359,0.0129,-0.0592,-0.0165,0.2918,-0.375,0.0048,0.0239,0.003,-0.0143,0.0135,-0.038,-0.0596,-0.0147,-0.0416,-0.0388,-0.0204,-0.0443,0.0002,0.0554,-0.0262,0.0136,0.1466,-0.0064,-0.0192,0.1375,0.083,-0.0124,0.102,-0.0435,0.0018,-0.0046,-0.0621,0.0292,-0.0122,-0.0999,-0.905,-0.0284,-0.0466,0.1051,0.0537,0.2223,-0.0204,-0.0224,-0.0439,0.3006,0.132,0.5511,-0.0707,-0.0043,-0.0358,0.1796,-0.0226,-0.0255,0.0729,-0.0372,0.018,0.183,-0.0531,-0.0247,-0.0383,-0.0114,0.0173,0.0327,0.0846,-0.0024,-0.0153,-0.0476,-0.0026,0.1898,0.0197,0.007,-0.0252,-0.0074,0.0051,-0.0079,-0.0158,-0.0265,-0.0013,0.426,-0.0307,-1.371,0.0119,-0.2644,2.821,-0.0005,-0.0027,0.3392,0.1089,0.0382,0.8114,-0.0129,-0.0266,-0.0602,0.0412,-0.0215,-0.0042,0.0111,0.1,-2.095,-0.0369,-0.0133,-0.0464,0.084,-0.0029,-0.0218,0.1643,-0.0698,0.0866,-0.0183,0.0229,0.0648,-0.0584,0.0047,-0.0373,0.0608,-0.0338,0.0105,0.0026,0.0106,0.1267,-0.0671,-0.0186,0.2107,0.1911,0.1496,-0.025,0.1205,-0.01,-0.0109,0.0925,-0.0078,-0.0012,0.0388,-0.003,0.0083,-0.0626,-0.0587,0.0246,-0.0045,0.0025,-0.0241,0.0474,-0.0539,-0.0403,0.1026,0.063,-0.0141,0.0394,0.0226,-0.0009,-0.01,-0.0243,0.023,0.0203,-0.0258,-0.0114,-0.2784,-0.0228,-0.0448,-0.0003,-0.0501,0.0119,0.0782,0.0321,0.0338,-0.0088,0.076,0.0162,-0.0595,-0.0205,-0.1035,0.0618,0.1107,0.0693,-0.0057,-0.0261,-0.2366,-0.0228,-0.0733,-0.0492,-0.0134,0.0183,-0.0589,0.0562,-1.64,-1.52,0.0357,0.685,-0.0126,0.0123,-0.0627,0.2832,-0.0234,-0.0121,-0.0082,0.0484,1.0314,0.0011,-0.0313,0.029,-0.0047,-0.0128,-0.0121,0.0078,0.1673,0.0518,-0.0141,0.005,-0.0347,-0.0149,0.0167,-0.0544,0.0192,-0.0014,0.0448,0.0383,0.1199,0.0168,-0.7211,-0.0036,0.1933,-0.017,0.0643,-0.0448,0.026,-0.0141,0.0106,-0.0266,0.1091,0.0107,0.0237,0.0092,-0.151,0.0109,0.0953,0.1017,0.0519,0.025,0.0332,-0.0004,-0.0311,-0.0725,0.053,0.0165,-0.037,-0.0033,-0.004,-0.0327,-0.0311,0.0542,-0.299,-0.286,-0.0037,-0.0211,0.0714,-0.0589,-0.0009,-0.066,-0.0051,0.0222,-0.0518,-0.0381,-0.0224,-0.0448,0.0276,-0.0388,0.0115,0.0153,-0.0241,0.0749,-0.0224,0.1538,-0.0352,0.1548,0.0164,-0.1302,0.0248,0.0517,0.0164,0.03,-0.0024,-0.0232,-0.0369,0.0371,-0.014,-0.0396,0.0114,0.0037,-0.0562,0.1681,-0.0529,0.0288,-0.001,-0.0118,-0.016,0.1253,0.1325,-0.0079,-0.087,-0.0387,0.0399,-0.0701,-0.0527,0.0567,0.1487,0.0164,0.0023,0.0332,-0.0288,0.4464,0.1327,0.0842,-0.0464,-0.0364,0.0744,0.0349,-0.0404,0.0722,0.0536,0.1337,0.0213,0.0257,0.0793,-0.0222,0.0609,0.0744,0.0011,0.2178,-1.415,0.1017,0.1,-0.0234,-0.0088,0.1091,0.2876,-0.0131,0.1516,0.2457,0.2821,-0.0087,0.0997,-0.0369,0.8,-2.44,0.0143,-0.0494,-0.0016,0.0677,0.0091,0.018,-0.1098,0.0326,-0.0158,-0.0253,-0.0211,-0.0199,0.0381,0.0293,-0.021,0.0439,-0.0082,0.0123,-0.0018,-0.0238,-0.0447,0.137,-0.0495,-0.0428,0.0117,0.0422,0.0273,0.0296,-0.0233,0.0259,-0.0292,0.0371,0.0123,0.0151,0.0032,0.0032,-0.0257,0.1435,-0.0289,0.0987,0.0041,-0.0169,-0.052,-0.0316,-0.0114,0.0005,0.0032,0.0638,0.1292,0.0063,0.0237,0.1016,0.0223,-0.001,0.1205,0.0125,-0.0575,-0.0886,0.085,-0.0575,-0.1634,0.0339,0.22,-0.0014,-0.0367,0.0302,-0.0962,-0.0306,-0.0066,-0.002,0.005,0.069,0.179,0.2309,1.0294,-1.166,0.4329,0.7217,0.2499,2.259,1.706,2.38,0.0602,1.2331,0.1951,0.4906,0.2147,0.0165,0.0338,0.0519,-0.027,-0.0906,-0.0279,0.0369,0.0467,0.0139,-0.0129,-0.0031,-0.0295,-0.0225,-0.0196,0.075,-0.0415,-0.0261,0.012,0.0767,-0.055,-0.0044,0.0622,-0.0147,-1.146,0.078,-0.0811,0.0198,-0.0146,-0.0003,-0.0016,-0.0642,0.0263,0.4023,0.1007,0.0156,-0.0544,0.4431,0.0303,0.0145,-0.025,0.0018,0.039,-0.0404,0.0138,-0.0067,0.0271,-0.0416,0.0157,0.0247,-0.0355,0.4171,0.0472,-0.0316,-0.0276,0.0179,-0.1413,-0.088,-0.0168,0.0483,-0.0079,0.0289,-0.0004,-0.0158,-0.0269,-0.0719,-0.0791,1.089,1.1695,0.0195,0.0209,0.0889,-0.017,-0.008,0.0795,-0.0255,-0.0287,0.0541,0.0026,0.2738,0.0404,-0.0065,-0.0122,-0.0341,-0.0963,0.0986,0.1281,0.0602,0.0461,-0.0122,0.1194,0.07,-0.0006,-0.043,0.1186,0.2485,-0.0389,-0.028,-0.0463,0.0197,-0.0017,0.1568,-0.055,0.0009,0.1277,0.0139,0.0303,-0.0215,0.709,-0.099,0.2335,-0.174,-0.0304,-0.0644,-0.0327,0.0427,-0.009,-0.0324,0.081,-0.0328,-0.0322,0.1162,-0.0504,-0.3012,-0.0195,0.0228,-0.0037,-0.0074,-0.0332,-0.034,0.0387,0.0071,-0.0179,-1.275,0.1409,0.0099,-0.0472,-0.0292,-0.0179,-0.0254,0.0254,0.0259,-0.0095,0.0179,0.2818,-0.0369,0.1125,-0.0392,0.0017,0.0394,0.1703,0.154,0.0309,-0.0004,-0.0013,-0.1145,0.0237,0.0363,-0.0098,0.0741,-0.0595,-0.1972,0.0733,-0.0216,-0.0288,-0.0407,0.0839,0.0134,0.0038,-0.0069,0.0092,0.0195,-0.0124,0.0139,-0.0189,0.0124,0.0128,0.0119,-0.0211,0.0399,-0.0392,0.0683,-0.0264,-0.0201,-0.0611,0.0353,0.1219,0.0249,0.0004,0.2019,0.0578,-0.0182,1.0423,-0.0439,-0.0438,0.0338,0.1478,-0.0986,0.0123,-0.2371,-0.0319,0.0086,-0.0141,-0.0371,-0.036,-0.0077,0.0244,0.0517,0.0712,-0.0356,0.078,-0.0165,0.0271,0.0106,0.0023,-0.0412,-0.0246,0.0288,-0.0532,0.4613,0.0298,0.0329,-0.0634,0.0615,-0.0059,0.206,0.0541,-0.0033,0.0186,0.066,-0.0162,-0.0772,-0.0335,0.0919,0.0237,0.0421,-0.0093,-0.0563,0.5881,-0.0186,-0.0344,0.0096,-0.0225,0.0497,-0.0463,-0.0166,-0.0442,0.0298,-0.0294,0.0665,-0.0092,-0.0312,0.1162,0.05,-0.013,-0.0152,-0.0478,0.2357,-0.065,0.0224,-0.1321,-0.0152,0.0411,-0.0242,-0.1706,-0.0716,0.0709,-0.0102,-0.0268,-0.0054,0.0147,0.0054,0.0446,-0.2417,-0.0005,0.134,-0.004,0.1922,0.0804,-0.0335,0.0662,-0.0211,0.0217,-0.0361,-0.0194,-0.0304,0.0885,0.0334,-0.0087,0.019,0.0201,0.0006,0.0174,-0.0294,-0.0647,0.1651,0.034,-0.013,-0.0577,0.0021,0.0277,-0.0132,0.0369,-0.0367,0.048,-0.0863,-0.0054,0.1261,-0.0078,-0.0825,0.0705,0.0137,0.0034,0.2242,0.0527,0.0103,0.0317,-0.016,-0.0353,0.0472,0.1346,0.0219,-0.0067,0.0955,0.1832,0.3393,0.0481,0.0337,0.0189,0.0304,-1.31,0.0139,-0.0111,0.1449,-0.0065,0.002,0.0103,0.2035,0.0503,0.0184,0.0351,-0.0536,-0.0405,-0.0444,0.0087,0.0109,-0.0006,0.1151,0.0385,-0.0379,-0.1094,-0.0118,0.2374,-0.0784,-0.0344,0.51,-0.0267,0.1793,-0.0905,0.0707],"coloraxis":"coloraxis"},"mode":"markers","name":"","showlegend":false,"subplot":"mapbox","type":"scattermapbox"}],                        {"template":{"data":{"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"heatmapgl":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmapgl"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"#E5ECF6","showlakes":true,"showland":true,"subunitcolor":"white"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"bgcolor":"#E5ECF6","radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","gridwidth":2,"linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white"},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","gridwidth":2,"linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white"},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","gridwidth":2,"linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"bgcolor":"#E5ECF6","caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","zerolinewidth":2}}},"mapbox":{"domain":{"x":[0.0,1.0],"y":[0.0,1.0]},"center":{"lat":57.082938127090294,"lon":83.94345629877367},"zoom":1.0,"style":"carto-positron"},"coloraxis":{"colorbar":{"title":{"text":"Estimated Yearly Increase (C)"}},"colorscale":[[0.0,"rgb(12,51,131)"],[0.25,"rgb(10,136,186)"],[0.5,"rgb(242,211,56)"],[0.75,"rgb(242,143,56)"],[1.0,"rgb(217,30,30)"]],"cmin":-0.17,"cmax":0.17},"legend":{"tracegroupgap":0},"title":{"text":"Yearly Increases of Temperature in Russia for October, years 1990-2020"},"height":300,"margin":{"r":0,"t":40,"l":100,"b":0}},                        {"responsive": true}                    ).then(function(){
                             
 var gd = document.getElementById('c6f48ea6-4bb6-4f60-a5b0-6c12ef83cfc6');
@@ -446,13 +458,12 @@ if (outputEl) {{
 <section id="is-there-an-obvious-trend-in-stations-slightly-below-the-equator-with-increasing-temperatures-versus-slightly-above-the-equator" class="level2">
 <h2 class="anchored" data-anchor-id="is-there-an-obvious-trend-in-stations-slightly-below-the-equator-with-increasing-temperatures-versus-slightly-above-the-equator">Is there an obvious trend in stations slightly below the equator with increasing temperatures versus slightly above the equator?</h2>
 <p>In order to answer this question, we will visualize the data with a scatterplot of linear regressions and a bar graph of the mean of the linear regressions. The process is similar to the process used for the previous question.</p>
-<div class="cell" data-execution_count="7">
-<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co">## Produce Scatterplot ##</span></span>
+<div id="cdfce2f9" class="cell" data-execution_count="7">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co">## Produce Scatterplot ##</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>lat_scatter <span class="op">=</span> latitude_scatter(<span class="dv">15</span>, <span class="dv">1970</span>, <span class="dv">2000</span>)</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>lat_scatter.show()</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>write_html(lat_scatter,<span class="st">"lat15-scatter.html"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>write_html(lat_scatter,<span class="st">"lat15-scatter.html"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
-
 <div>                            <div id="cc7f0ec6-60f0-40af-9780-2d91b22409f1" class="plotly-graph-div" style="height:525px; width:100%;"></div>            <script type="text/javascript">                require(["plotly"], function(Plotly) {                    window.PLOTLYENV=window.PLOTLYENV || {};                                    if (document.getElementById("cc7f0ec6-60f0-40af-9780-2d91b22409f1")) {                    Plotly.newPlot(                        "cc7f0ec6-60f0-40af-9780-2d91b22409f1",                        [{"hovertemplate":"Above=True<br>Latitude=%{x}<br>Estimated Yearly Change (C)=%{y}<br>LONGITUDE=%{marker.color}<extra></extra>","legendgroup":"","marker":{"color":[20.85,-3.93,-3.926,-4.02,34.133,-89.833,-0.2,38.8,38.7,38.75,-3.3,-3.3,122.02,-73.25,21.2,-72.926,100.4,-50.85,-4.08,20.28,20.283,144.9281,-64.13,-76.716,-76.58,-74.72,-75.28,-73.12,102.583,171.5544,-67.928,30.917,42.717,1.12,18.317,18.33,40.17,38.483,27.817,127.381,37.417,-76.95,20.67,77.583,22.83,100.5,100.567,18.57,18.9,18.519,-16.45,-16.652,-16.6333,-16.79,11.82,108.1167,-70.221,-69.359,-14.22,-16.7,14.37,81.7,-8.0,-75.294,15.78,97.705,113.033,113.0,22.78,5.25,-15.58,-15.654,11.48,125.183,-83.77,-11.77,-60.65,-60.7,-4.331,-4.3,-74.15,123.97,2.067,-14.25,17.04,-15.483,-2.783,-12.5,-2.92,-2.933,17.43,17.4,17.63,-5.03,15.633,-7.5,15.58,16.72,21.98,114.928,24.78,124.63,-92.25,-67.417,121.18,-76.383,-76.4,101.38,-72.512,-86.15,-16.746,-61.133,-66.9,-59.62,-66.917,-75.5,-67.606,-85.933,124.63,124.88,-52.4,105.15,123.9,102.117,-87.1333,81.182,-75.5833,76.433,102.1667,-87.15,100.983,-157.4833,99.183,151.8333,-23.52,-63.537,9.6,-57.33,77.05,79.867,39.733,-13.62,-86.3833,106.6,120.2,2.38,-60.833,120.2667,-72.52,79.767,-64.2,121.03,122.98,-17.43,-17.5,-6.473,34.337,125.028,0.25,-10.85,125.6,37.667,3.483,39.7,12.627,-4.7,-16.233,123.35,41.85,81.0,43.15,100.6,-0.05,-0.033,9.72,-70.584,123.3,32.333,35.267,35.239,-76.641,-84.22,-75.766,25.333,30.233,30.2,-71.65,162.35,32.45,7.55,-95.0,28.433,-74.781,0.35,-159.38,-5.2,76.233,-13.22,-5.95,-6.0,127.833,80.2,-3.18,49.08,13.37,-70.7,3.45,35.4,22.5,-66.844,-64.689,22.45,125.183,-58.25,-58.15,-14.77,-74.8,1.255,43.583,37.417,35.533,35.6,123.05,10.3,-59.483,144.7961,-69.755,-70.756,-90.5275,-90.6,-62.317,-62.3,32.33,32.3,81.133,38.95,-68.96,100.433,122.97,126.333,99.95,-69.18,-75.2,-78.12,122.567,4.494,18.067,18.07,121.65,101.1,27.7,80.0,122.85,42.717,36.833,33.183,-85.9833,-55.188,121.05,8.89,-69.681,-75.423,-84.209,31.6,-85.367,117.566,-11.55,101.7,29.701,34.78,117.432,32.583,99.533,2.93,2.933,80.6,-9.3,8.5,-16.051,154.8,1.167,-11.4,-11.44,-12.22,-11.233,102.883,104.532,-12.87,25.1833,-9.467,35.0,77.4667,-14.967,-5.557,134.4833,162.9533,32.667,116.051,-0.167,10.75,-52.75,-5.467,75.783,99.05,100.05,100.8025,9.89,98.8667,101.55,103.1333,103.22,103.2,110.333,-1.591,80.367,167.7333,167.7333,-12.3,-91.5,-70.917,-71.65,-71.728,-79.367,-66.183,-87.8667,123.733,36.45,9.412,-61.003,18.63,-85.533,9.45,-83.03,35.617,1.25,100.617,-89.65,-75.826,-80.42,153.8167,124.617,-13.2,138.1786,-51.072,-9.42,123.979,80.183,8.933,13.083,95.34,11.98,11.983,171.4,171.3833,39.483,12.87,8.614,102.252,125.08,73.533,96.95,31.65,8.525,9.28,-12.08,-7.38,-7.5,124.8,-86.168,-72.45,41.867,41.9,74.85,74.883,0.37,0.467,120.9833,121.0,79.92,15.32,-4.77,-67.65,-67.7,7.08,-54.033,37.983,123.62,31.717,-75.74,-63.153,-72.035,122.95,18.289,98.7,-75.58,13.93,124.917,-70.933,-71.183,-71.2,103.833,37.65,158.3064,39.78,39.9,96.117,73.15,73.0,6.533,113.987,114.0,11.533,18.68,-10.362,-4.2,16.067,39.033,3.321,-85.6333,20.65,13.12,-8.833,125.528,102.083,99.95,-86.05,102.7167,37.067,101.8167,1.48,15.03,39.57,39.75,134.5,79.983,13.567,13.3,109.2,2.13,1.091,-56.98,121.0,-12.1,9.93,80.767,24.883,26.5,-74.1,-86.4667,-7.57,-7.567,-75.591,-77.48,-69.238,-1.52,-1.512,-2.43,16.05,14.87,14.92,-68.233,-76.32,-73.185,79.3,2.617,-55.2,-77.267,101.1333,103.92,77.633,134.2667,100.277,-75.133,-75.8,108.1,100.8658,100.0667,124.83,104.844,98.4,98.317,103.967,-61.35,160.7,-1.15,158.2167,98.672,149.2,-76.6,-63.967,92.717,7.02,101.367,99.8,7.42,-81.4,-67.5,-83.6333,-67.5,-83.017,118.73,-84.833,79.833,109.2167,-75.513,108.38,31.05,101.3406,32.783,-85.8333,40.0,40.0,-52.367,122.27,145.2428,106.7,-51.8,14.257,-4.833,118.067,-89.533,-61.1,-61.117,-88.7833,-88.4667,-70.737,-81.7,-81.717,-86.5333,-72.44,-72.2,-67.42,-67.4167,122.52,-84.0833,-84.1,-67.333,-77.672,-6.661,-89.2,-89.117,18.38,18.4,-6.083,-6.08,100.983,100.0831,2.43,2.467,121.017,-6.15,33.617,-7.95,98.9,98.883,111.985,111.8,-9.17,-5.683,-74.231,-66.991,103.9,103.994,109.67,-56.117,100.7,1.13,5.3,100.617,33.617,14.133,-54.42,-54.033,101.549,95.42,102.293,101.445,-2.329,100.133,99.15,125.5,103.5,111.473,6.7167,1.5,-7.37,125.0,-56.15,123.853,5.25,-1.775,98.2667,-0.863,-0.9,-13.683,117.333,106.67,-92.25,172.917,172.9,106.25,118.122,117.9,121.5833,2.6,-87.217,-62.617,-17.07,76.95,76.95,98.62,-74.4167,-72.7,1.45,78.717,-79.37,120.8,34.167,34.0,99.617,-60.883,77.0,151.85,-61.45,-61.5,139.8,122.05,162.9742,-70.62,-66.0,-73.614,123.07,98.583,124.206,33.483,40.07,28.017,28.0,158.2,143.9167,23.27,-5.366,11.53,138.1333,138.0833,-73.807,12.37,12.43,12.5,23.32,122.067,-16.282,9.0,-55.183],"coloraxis":"coloraxis","symbol":"circle"},"mode":"markers","name":"","showlegend":false,"x":[13.85,5.25,5.261,5.32,12.733,13.567,5.55,8.98,9.0,9.033,5.28,5.3,14.08,10.435,5.02,11.526,6.2,2.067,14.513,11.03,11.033,13.5761,10.45,7.812,2.43,7.02,9.33,4.17,13.7,7.0725,10.15,3.017,13.067,7.58,13.217,13.22,8.98,7.083,11.333,0.831,11.6,4.0,5.77,12.967,4.73,13.97,13.733,4.38,4.4,4.398,13.45,13.338,13.2,13.35,6.78,12.6667,8.62,10.043,13.32,13.4,4.47,7.7,12.6,2.95,4.22,1.166,3.2,3.2,10.28,13.8,11.87,11.895,2.08,1.433,12.0,7.95,2.817,2.833,11.16,11.67,4.701,11.13,7.167,10.93,12.38,11.583,8.05,7.53,11.73,11.75,6.48,6.5,5.27,7.68,5.967,11.417,6.93,10.48,6.53,4.944,2.78,8.48,14.8,8.925,13.42,3.55,3.4,4.47,7.928,11.9,12.41,1.833,10.5,13.15,9.417,10.5,5.62,14.9,12.48,11.78,4.8,9.183,10.3,12.6,12.6333,8.539,4.9833,14.233,14.7333,13.3167,13.367,1.9833,10.483,7.45,14.9,8.122,1.0,3.37,11.033,6.9,11.117,9.57,11.9333,8.683,12.0,6.35,11.15,14.8,7.9,11.767,10.5,10.85,14.13,14.67,14.733,6.793,11.786,11.228,10.867,7.9833,7.07,10.333,12.467,11.1,13.373,6.65,14.65,8.6,9.6,6.8,11.55,13.917,14.03,14.033,4.02,9.34,9.3,14.0,0.533,0.404,5.691,9.98,4.453,13.617,13.167,13.2,8.633,11.35,0.05,6.467,12.0,12.7,10.89,12.07,3.92,9.58,9.967,8.48,6.13,6.1,1.817,6.0,10.33,9.52,9.336,4.5,11.883,14.033,13.5,10.485,10.107,13.483,6.117,6.5,6.8,13.53,4.28,6.166,5.9,12.55,8.15,8.3,0.52,13.983,13.067,13.4836,9.027,7.211,14.5833,14.5,10.583,10.6,2.82,2.8,6.117,8.733,12.189,6.917,10.8,8.367,12.583,0.61,4.4,0.35,10.7,8.44,1.617,1.62,14.75,4.5667,2.7,9.7,0.637,9.333,7.667,0.45,13.0833,5.453,6.05,9.87,11.415,6.165,9.994,4.867,12.1,3.327,9.58,13.9833,11.138,0.28,2.155,0.317,14.017,11.13,11.133,7.3,10.38,12.1,14.147,1.0833,9.55,14.4,14.482,12.572,12.85,11.767,0.923,10.05,0.5167,13.067,1.016,10.2333,12.883,9.387,7.3333,5.3544,13.167,5.937,5.605,5.65,5.2,12.383,11.25,7.5333,9.467,13.1625,2.95,3.6333,3.1167,5.3333,3.62,3.8,1.483,6.715,7.467,8.7333,8.7167,11.32,14.9,4.55,10.517,10.558,0.017,11.8,13.3333,13.133,9.083,0.459,14.591,3.63,10.6,0.38,10.0,3.117,6.17,14.8,13.8833,8.824,7.95,5.5167,8.417,8.617,9.6053,0.051,8.53,10.308,13.0,12.983,11.85,5.874,13.23,13.233,7.1,7.0833,13.5,0.57,7.704,2.263,8.15,4.2,5.227,9.55,12.048,5.72,10.37,7.38,7.4,1.5,12.141,11.77,3.933,4.0,12.867,12.917,10.37,10.367,14.55,14.5,8.97,14.12,10.55,10.25,10.3,13.47,3.633,2.317,12.37,1.683,4.813,9.749,7.565,10.48,0.023,3.8,6.27,1.02,1.533,9.817,8.6,8.6,2.45,0.08,6.8456,8.83,8.87,4.25,8.3,8.3,9.617,4.322,4.4,0.783,12.18,6.234,14.5,8.567,3.533,6.577,12.7667,8.4,14.25,7.733,3.683,14.967,8.533,11.7167,14.6167,0.017,6.4167,10.32,12.13,5.33,5.28,7.45,14.45,7.35,7.3,12.2333,13.5,9.767,5.95,14.517,8.1,4.94,6.967,12.05,5.4,4.63,13.6167,9.5,9.5,6.22,1.28,9.553,12.35,12.353,13.58,1.62,9.37,9.37,10.3,3.52,7.127,9.267,9.35,5.8,1.417,6.7833,1.37,14.583,7.0333,5.297,4.422,4.8,10.933,12.9233,13.15,8.37,11.547,7.883,8.132,10.217,10.583,6.2167,11.15,6.9667,3.558,7.35,2.4667,10.917,11.667,4.85,14.05,11.8,1.65,13.4,5.6,14.0667,6.167,9.967,9.75,9.967,8.033,13.7667,10.442,3.85,11.867,12.6336,11.75,11.4167,7.133,7.1,4.833,12.58,14.1717,10.8,3.883,10.451,13.333,5.9,13.967,4.6,4.6,14.7833,13.4833,7.069,12.6,12.583,12.1167,7.841,7.8,7.68,7.9,13.37,9.9333,10.0,9.917,0.862,4.747,13.7,13.7,9.15,9.3,4.95,4.95,12.683,6.6536,7.98,8.032,14.633,13.4,13.55,12.534,1.6,1.55,2.262,2.3,11.43,11.35,11.12,10.603,1.3,1.35,1.08,2.033,4.217,8.98,13.0,7.2,1.717,2.067,4.35,5.5,3.131,5.524,6.167,0.461,7.362,14.467,9.117,9.8,14.883,0.064,0.3833,6.58,4.42,11.3,3.78,9.664,14.9,4.896,8.85,9.557,9.4,13.767,2.85,10.82,14.917,1.35,1.4,3.2,4.313,4.3,14.0333,8.87,14.05,9.017,14.8,8.467,8.483,14.75,4.35,8.65,14.22,10.767,9.05,1.017,0.7,12.5,7.517,14.767,8.5,7.4667,7.3,7.3,10.0333,6.7,5.2739,9.35,9.233,4.168,10.9,9.967,13.576,14.4,1.75,7.7,7.7,6.95,7.3833,6.5,6.903,3.87,9.5167,9.4833,7.024,5.55,9.258,9.2,12.9,6.9,12.556,13.8,5.817],"xaxis":"x","y":[0.0141,0.0323,0.0396,-0.0429,0.0279,0.0396,0.044,0.0062,0.0306,0.0286,0.0332,0.0376,-0.0177,0.2209,0.0218,0.0,0.0247,-0.8258,0.0164,-0.0872,-0.028,0.0328,0.04,0.0247,0.0496,0.0188,0.0465,0.0201,0.0334,-0.0076,-0.0041,-0.0245,0.0388,0.0363,-0.1027,-0.0686,-0.4804,0.0469,0.2944,0.023,0.0363,0.021,0.0028,0.0105,0.0063,0.0288,0.0322,0.0285,0.0307,0.0093,0.0197,0.0375,0.0497,0.0514,0.0426,0.1808,-0.0106,0.0251,0.0656,0.0023,0.0254,0.0725,0.0136,0.0341,0.008,0.0438,0.0259,0.0451,0.0318,0.0224,-0.0025,0.0167,0.0127,-0.0173,0.0,0.0239,0.0359,-0.566,0.0214,0.0566,0.0238,-0.0036,0.0143,0.0833,0.0197,0.0368,0.0475,0.0109,0.0176,0.0272,0.009,0.0425,0.0112,0.0188,0.007,0.0349,0.0312,-0.0056,0.0544,0.0168,-0.0199,-0.0052,0.0159,0.0776,-0.2168,0.0004,0.0172,0.0323,-0.0115,-0.1043,0.0696,-0.5553,0.035,0.0428,0.0,0.0198,-0.0226,0.0277,0.0176,0.003,0.0283,0.0108,0.0506,0.0287,0.0257,0.0332,0.0274,-0.0073,0.0488,0.0122,0.0356,0.0187,0.0364,0.0177,0.3567,0.0904,0.0433,0.034,0.0059,0.0263,0.0514,0.0615,-0.1574,0.025,-0.0157,0.0237,0.044,0.0414,0.0137,0.021,-0.0226,0.0176,0.0426,0.1443,0.0387,0.0396,0.0188,0.0141,0.0244,0.0192,0.0219,0.0257,0.0118,0.0375,0.1314,0.046,0.0456,0.3114,0.0158,0.082,0.0203,0.0407,0.0076,0.0343,0.0233,0.0337,0.0158,0.0405,0.006,0.0146,-0.0126,0.0264,0.1975,0.0223,0.0255,0.0588,0.0188,0.1393,0.0218,0.0144,-0.0876,0.0163,0.0222,0.0119,0.0294,0.0,0.8682,0.0684,0.0326,0.0425,-0.0199,0.0602,0.021,0.1399,0.0017,0.0211,0.0067,0.0156,0.0433,0.0259,0.0368,0.0276,0.0215,0.0337,0.0216,0.0931,0.0915,0.0319,0.0259,0.0191,0.0396,0.0167,0.0292,-0.0301,0.0401,0.0444,0.0229,0.0279,0.008,0.0049,0.0343,0.0235,0.0687,0.0509,0.0298,0.0386,0.0237,0.0201,0.0532,0.0152,0.033,0.0311,0.0414,0.0675,0.0384,-0.0051,0.0143,0.0111,0.0642,0.0222,-0.0812,0.0837,0.0039,0.0559,0.0168,0.0215,-0.0103,0.0279,0.068,0.0591,0.0401,0.0014,0.0292,0.0291,-0.023,0.0293,0.0342,0.0327,0.0313,-0.0191,0.1627,0.0087,0.022,0.0252,0.0263,0.0789,0.0335,0.0227,0.0349,-0.0188,0.0096,0.0314,0.0349,0.0267,0.0466,0.0246,0.0248,0.0241,-0.0251,0.0045,0.0096,0.0371,0.0593,0.054,0.0249,0.0,0.0362,0.0208,0.0614,-0.0101,-0.0064,0.04,0.0216,0.0139,0.0485,0.0116,0.0052,-0.006,0.0222,0.0356,0.0197,0.024,0.0208,0.0392,-0.2883,0.004,0.003,0.037,-0.004,0.0032,0.0442,0.0316,0.08,-0.65,0.0065,0.0304,0.0329,0.0087,0.0339,0.25,0.0909,0.0264,0.0211,0.0181,0.0286,0.0296,0.0108,-0.0575,0.0194,-0.0335,0.1094,0.0248,-0.0478,0.0371,-0.0104,0.0249,0.0206,0.0312,-0.0045,0.0143,0.0128,0.0172,0.0063,0.0047,0.0543,0.0065,-0.0091,0.0276,0.0494,0.0212,0.0265,0.0143,1.2167,0.0024,0.0211,0.0307,0.0238,0.0205,0.0362,-0.0096,0.0348,0.1455,0.0816,0.0207,0.0151,0.0314,0.0482,0.0199,0.0498,-0.1025,0.0279,0.0098,0.0202,0.0194,0.0375,0.0001,0.0251,0.0043,0.0095,0.0408,0.0129,0.1443,0.014,-0.0039,0.0012,0.0283,0.0208,0.0043,0.0327,0.0371,0.0378,-0.0003,0.0086,0.04,0.05,0.0406,0.0261,0.0194,0.0565,0.0147,0.0326,-0.0162,0.0112,0.0319,0.0046,0.0032,0.0177,0.3436,-0.1029,0.0006,0.0137,0.0184,0.0512,0.024,0.0188,0.0102,0.0871,0.2763,0.0074,0.0181,0.022,0.0452,0.0389,0.0224,0.0325,0.0222,0.0,0.0441,0.011,-0.0062,0.0178,0.0332,0.0194,1.8,0.028,0.0016,0.0178,0.0362,-0.0557,0.0191,0.0381,-0.0255,0.1104,0.0051,0.034,0.031,0.0229,0.0207,-0.0204,-0.0639,0.0771,0.0586,0.003,0.0196,0.0237,0.0776,-0.0022,0.0356,0.0102,0.028,-0.0207,0.0119,0.0208,0.0331,0.0416,0.0069,0.016,0.0125,0.1121,0.0231,0.0261,0.0073,0.0273,-0.0752,0.0094,0.0207,0.0074,0.0195,0.0855,0.0314,0.0174,-0.0082,0.0324,0.0225,0.0271,0.0161,0.0151,0.0807,0.0255,0.0163,0.0071,0.0333,0.027,0.0333,0.0143,-0.0102,0.2146,0.0135,-0.0219,0.0418,0.0362,0.0205,0.0235,0.0606,0.0229,0.0857,0.0367,0.0052,0.0199,0.0079,-0.0399,0.0675,0.0597,0.0168,0.0086,-0.009,0.0081,0.0242,0.1043,0.0281,0.0305,0.0054,0.0597,0.1026,0.0309,0.0539,0.0904,0.0045,0.0441,0.0166,-0.0084,-0.006,0.0188,0.0376,0.0353,0.0324,0.0012,0.0267,0.0141,0.0249,0.0264,0.0301,0.0178,0.024,0.037,0.0263,0.0661,0.1072,0.0239,0.0216,0.0286,0.0186,0.0429,0.0495,0.0325,0.0153,0.0288,1.25,0.0251,0.4409,0.1645,0.0462,0.0209,0.0144,-0.002,0.0173,0.0335,0.0,0.0241,0.0213,0.0179,0.0253,0.0755,0.0371,0.0353,0.0259,0.0219,0.0383,0.0217,0.007,0.0329,0.0096,0.8125,0.1679,0.0422,0.2292,0.0343,0.003,0.0078,0.0119,0.0254,-0.0162,0.0397,0.0282,-0.0495,0.0261,0.1401,0.0068,0.1241,0.0228,0.0329,-0.0037,0.0789,0.0224,0.0282,0.0438,-0.0152,-0.0214,0.0313,0.0173,0.2489,0.024,0.021,0.0254,0.1248,-0.0029,0.0412,-0.0156,-0.0023,0.326,0.0252,0.067,0.0104,0.0184,0.0524,0.0079,0.0286,0.1017,-0.0423,0.0152,0.0027,0.0255,0.0018,0.0111,0.0246,0.0108,0.0343,0.0135,0.0151,0.0885,0.0292,0.0423,0.0172,-0.0046],"yaxis":"y","type":"scattergl"},{"hovertemplate":"Above=False<br>Latitude=%{x}<br>Estimated Yearly Change (C)=%{y}<br>LONGITUDE=%{marker.color}<extra></extra>","legendgroup":"","marker":{"color":[-40.14,110.375,110.43,56.75,56.8,-37.9,-38.42,-76.205,-69.943,124.567,-52.2,-56.1,-45.93,-57.5,136.4198,-57.3,128.883,128.17,128.083,47.767,-80.85,136.4333,50.23,50.32,49.3,-171.781,-171.8,-37.81,-68.417,-75.18,-37.05,-37.08,176.8333,36.617,105.18,-172.5167,-139.03,-139.0,160.73,-74.22,-44.76,-80.4,169.55,-78.42,114.383,-39.3,-62.92,-43.16,-45.267,-45.0,131.0252,122.617,-48.467,-54.95,102.33,102.2,-70.033,136.117,136.1,132.143,106.933,-43.417,-44.11,-46.9333,15.25,-50.48,28.5,122.772,106.57,29.32,28.9,31.817,12.2,-39.333,-42.6167,-78.52,-49.5,-35.883,-35.53,-40.38,-78.933,-52.27,-171.7167,131.7667,-79.109,-80.616,-81.254,-79.828,-74.574,-43.333,-47.467,-43.35,-43.21,-35.417,-77.85,-77.8,130.1225,-43.35,105.683,109.017,109.0,-38.517,108.267,-63.133,-68.78,96.833,-62.083,143.1183,143.1178,143.2006,-44.25,-77.598,-49.2,-49.28,-74.204,-44.61,-78.55,-40.667,-72.667,-36.58,-39.08,106.65,-72.0,-71.95,104.579,143.2,130.8925,130.8844,39.2,39.3,115.167,-56.45,72.4,49.18,125.5667,14.8,14.77,35.767,150.08,12.67,131.1872,130.3725,20.82,45.281,-69.86,37.45,-42.25,-42.8,132.25,48.315,102.339,-38.96,-32.417,-36.81,-43.017,-66.167,-46.25,-38.6,32.65,13.4,179.2,179.217,-178.117,135.5648,15.87,15.85,-36.517,-36.31,39.633,-78.489,-56.5,136.8203,-46.27,136.4631,160.05,-39.0,-65.349,-79.8,106.9,119.554,-79.2,20.4,-176.167,-139.033,159.967,160.0,142.29,15.75,-75.233,-75.75,-77.5,107.755,-44.41,-39.3,47.283,-47.5,-47.3,18.267,-73.3,-41.867,35.7,-79.57,111.673,111.52,-37.81,-40.28,-58.481,-55.983,-40.11,-41.3,-78.55,132.8939,-40.467,-37.767,106.9,106.833,103.7,102.335,140.483,131.1,-34.867,36.917,-77.114,-76.729,29.983,28.467,133.696,29.18,113.967,126.6453,126.6431,33.8,22.469,31.133,31.2,132.2737,132.2572,106.85,122.433,30.139,29.633,18.786,37.083,25.92,161.92,34.75,141.183,136.433,116.217,123.667,123.7,-64.833,124.55,147.0,10.246,122.967,12.717,-78.617,-79.37,-41.383,-70.0,35.233,33.7,33.781,-77.0,13.55,143.3047,23.5,-79.2,147.433,13.233,13.567,27.531,19.9267,22.4,-42.28,16.22,-79.933,-36.633,-35.7,-35.783,-35.41,145.8,145.8,39.667,-64.1,-64.117,55.5,119.0,12.617,37.83,15.58,15.7,16.37,40.102,38.55,-60.017,27.4,130.6834,-61.278,134.2263,-49.138,120.367,13.433,116.267,-54.91,10.65,10.65,30.65,33.467,23.617,132.9791,17.683,140.383,131.3145,131.2988,-79.6,134.9078,134.8919,132.5688,152.833,125.8258,13.27,-76.118,39.617,38.233,147.4333,147.4167,147.417,-37.06,-54.083,-39.29,-38.36,142.6389,37.667,43.25,-41.9,-41.217,37.333,11.02,11.057,13.95,-76.97,40.183,114.9,118.687,157.267,143.5036,33.8,119.91,32.917,24.433,33.6,34.0167,135.496,38.75,146.726,36.75,36.817,36.09,36.067,127.083,176.133,35.83,-35.2,-35.25,15.445,135.5726,136.7637,179.5,-75.417,-171.917,36.97,-55.51,169.58,133.0581,44.43,-40.04,100.35,-69.229,-170.7136,104.68,-48.3,-36.7,119.73,106.13,-37.43,-56.73,-41.783,-41.75,-37.267,-41.133,-38.217,-80.381,40.533,-158.05,-36.76,-40.483,-79.467,-41.48,-41.783,130.4217,-76.22,-76.3,-80.6,11.9,109.3,-80.45,13.75,-52.233,-35.43,-48.72,-48.583,-63.917,8.78,129.5215,147.217,-46.367,-36.867,-165.8,-165.9,-138.8,-77.9,-70.67,-78.5,-39.3,152.18,105.179,109.963,-161.1,-147.67,-34.917,-34.9233,116.07,134.049,102.45,-67.367,-66.117,-78.63,-67.8,134.5291,123.067,177.05,-67.57,121.833,-80.97,-38.517,50.175,37.717,126.0,112.633,-54.717,-65.58,-65.435,165.8,-66.87,-89.617,-65.633,-64.667,-54.42,-75.3,-51.9833,-67.083,-38.21,-56.71,-44.3,138.717,131.3,20.38,13.6,110.417,-68.7,-40.183,140.5,116.894,106.133,-37.08,-38.96,136.233,55.517,13.35,-42.25,-40.35,106.656,167.55,35.583,131.117,-48.51,-44.51,104.701,103.644,117.412,109.404,113.717,112.787,112.717,-35.71,114.763,32.833,-170.7167,-46.433,-46.4,-145.033,140.3,39.067,107.8,-68.14,-76.367,-70.76,108.25,-40.41,11.02,-64.7,109.15,105.2,117.157,-71.939,-78.524,-42.817,-42.817,-42.49,142.21,132.3826,-75.95,113.943,-38.133,126.1485,-79.03,-64.918,132.75,-49.72,-67.05,15.0,119.55,-43.71,-48.476,-60.098,-40.863,120.333,122.237,138.95,133.3796,141.9208,141.8836,143.669,-14.4,136.8833,39.225,-45.65],"coloraxis":"coloraxis","symbol":"circle"},"mode":"markers","name":"","showlegend":false,"x":[-2.88,-6.973,-7.78,-10.433,-10.6,-9.28,-12.14,-9.879,-4.193,-8.217,-3.2,-9.867,-9.1,-7.4,-13.8483,-7.2,-3.35,-3.7,-3.7,-14.633,-2.32,-13.9833,-14.83,-14.999,-12.35,-13.8149,-13.8,-5.61,-14.733,-8.7,-10.917,-8.41,-2.6667,-3.333,-4.44,-8.5333,-9.8,-9.8,-8.78,-13.13,-4.21,-0.58,-0.9,-1.38,-8.217,-7.317,-0.981,-11.08,-5.5,-12.15,-13.0545,-5.467,-1.45,-2.633,-3.87,-3.9,-4.383,-1.183,-1.2,-11.1538,-6.7,-13.267,-9.1,-1.0833,-4.25,-1.68,-14.4,-1.039,-6.293,-3.32,-2.5,-1.333,-5.55,-8.517,-14.05,-7.15,-2.25,-7.217,-7.13,-7.0,-2.55,-13.47,-2.7667,-11.3167,-8.081,-5.206,-4.577,-6.787,-8.378,-9.283,-7.333,-4.86,-4.52,-5.65,-6.2,-6.2,-13.1672,-3.73,-10.45,-7.733,-7.7,-11.083,-6.75,-4.083,-11.03,-12.183,-3.833,-13.7606,-13.7642,-13.9447,-6.03,-9.347,-8.25,-8.25,-13.155,-13.33,-0.63,-5.167,-7.633,-6.43,-12.66,-6.23,-13.6,-13.52,-0.479,-9.083,-12.4239,-12.4227,-6.867,-6.5,-8.749,-14.4,-7.3,-12.3,-8.5667,-2.7,-2.53,-6.167,-10.1,-4.18,-13.8345,-12.635,-7.4,-12.805,-6.66,-0.5,-3.9,-14.91,-2.883,-13.312,-3.864,-12.18,-3.85,-6.11,-6.767,-2.533,-14.93,-3.767,-13.67,-1.667,-8.5,-8.517,-14.317,-12.028,-1.87,-1.9,-8.883,-8.53,-0.467,-7.139,-12.2,-12.2741,-5.48,-13.9747,-9.4333,-4.28,-10.817,-2.2,-6.3,-5.062,-0.25,-9.7,-13.233,-9.8,-9.417,-9.9,-10.5844,-12.8,-12.067,-9.89,-9.5,-2.746,-11.01,-6.367,-11.583,-5.533,-5.32,-1.967,-3.783,-11.3,-7.783,-1.83,-2.705,-7.62,-11.11,-12.51,-3.127,-4.267,-13.35,-13.81,-0.35,-12.6594,-11.183,-4.783,-6.25,-6.183,-1.6,-0.353,-2.567,-0.9,-7.1,-1.317,-12.022,-7.169,-1.25,-14.45,-3.645,-5.88,-7.05,-14.2964,-14.2961,-13.8,-5.9,-10.217,-10.2,-14.4437,-14.4589,-6.15,-4.1,-1.969,-4.883,-5.036,-3.433,-2.95,-10.42,-0.1,-6.083,-4.717,-3.4,-10.167,-10.2,-7.25,-1.617,-6.73,-0.704,-8.267,-0.833,-0.9,-4.0,-12.567,-4.1,-13.3,-13.97,-13.789,-12.1,-12.33,-12.785,-3.5,-4.033,-2.05,-8.85,-14.933,-11.591,-11.7833,-5.8,-3.41,-2.62,-4.367,-5.117,-9.66,-9.517,-9.39,-5.2,-5.217,-7.917,-13.4,-13.333,-4.6,-2.5,-3.483,-2.28,-0.02,0.0,-9.55,-3.229,-3.2167,-3.133,-7.3,-13.7379,-5.811,-12.0482,-5.369,-2.55,-5.8,-8.75,-10.25,-3.42,-3.417,-0.62,-8.933,-6.167,-11.0468,-14.65,-8.467,-12.5781,-12.605,-2.1167,-12.1239,-12.0931,-11.1456,-10.683,-14.7925,-1.53,-5.894,-4.033,-4.917,-2.5833,-2.0667,-2.05,-7.88,-2.0,-10.43,-5.11,-12.4536,-6.82,-11.68,-7.85,-11.217,-3.35,-1.87,-1.845,-4.0,-6.03,-10.267,-0.95,-8.54,-8.333,-14.7803,-1.5,-0.919,-2.467,-11.75,-11.9,-11.4333,-3.368,-10.333,-6.57,-1.3,-1.317,-0.27,-0.283,-3.25,-5.667,-1.13,-5.767,-5.9167,-4.386,-11.9971,-12.1939,-10.75,-0.917,-9.2,-0.5,-1.91,-0.87,-12.3263,-12.12,-7.9,-0.883,-12.614,-14.3306,-2.88,-10.19,-9.45,-0.68,-2.17,-9.75,-2.63,-3.083,-2.917,-7.017,-8.132,-9.4,-3.553,-12.983,-9.02,-8.4,-9.383,-1.1,-7.03,-4.267,-11.4022,-13.745,-13.8,-5.18,-4.82,0.0,-1.033,-10.7,-1.733,-9.18,-10.52,-10.717,-8.767,-0.72,-14.2403,-9.383,-14.1,-10.2,-10.9,-10.88,-14.8,-1.5,-13.27,-0.1,-5.2,-4.22,-5.242,-1.817,-10.05,-14.97,-8.05,-8.1255,-8.57,-0.892,-0.43,-14.3,-11.0,-1.67,-9.967,-14.7356,-10.733,-12.5,-14.47,-10.5,-2.2,-13.017,-14.279,-4.083,-2.083,-5.85,-2.433,-13.72,-13.762,-10.7,-14.87,-0.917,-14.967,-13.067,-2.25,-11.1,-6.6333,-0.133,-6.75,-13.43,-2.533,-1.833,-7.983,-9.67,-14.9,-6.967,-9.1,-10.467,-2.6,-1.268,-6.117,-6.46,-11.63,-1.867,-4.667,-3.68,-8.35,-3.7,-6.126,-13.85,-10.667,-0.933,-0.73,-11.01,-2.898,-1.638,-8.489,-0.151,-7.217,-7.38,-7.217,-7.83,-3.442,-5.083,-14.3333,-12.4,-12.3,-14.483,-6.1,-5.083,-2.8,-0.04,-6.5,-8.16,-7.33,-6.0,-2.92,-3.3667,-6.85,-5.3,-0.485,-13.536,-9.15,-5.083,-5.05,-5.05,-10.5853,-14.5229,-9.133,-2.225,-7.85,-13.7542,-8.1,-14.819,-5.683,-3.786,-0.08,-7.58,-5.067,-8.41,-1.379,-12.694,-14.863,-9.667,-8.641,-4.067,-11.6502,-12.6778,-12.6267,-3.584,-7.967,-12.25,-6.222,-3.26],"xaxis":"x2","y":[0.0645,-0.0047,0.0419,0.0343,0.0266,0.017,0.0758,0.0139,0.028,-0.0609,0.0845,0.0825,0.0738,0.1252,0.0112,0.0391,-0.0395,0.0262,0.0288,0.0249,0.084,0.0722,0.0159,0.0081,0.0331,0.004,0.0243,-0.2392,0.0278,0.0537,-0.0009,0.0315,0.0246,0.0082,-0.0656,0.002,0.0023,0.0291,0.0341,0.0344,0.0836,0.1034,-0.0019,0.0,0.021,0.0259,0.02,0.0,0.0426,0.058,0.0,-0.0269,0.0454,0.0435,-0.0053,0.0265,0.0202,0.0314,0.0128,0.0281,-0.0094,0.0438,0.0612,0.0276,0.0118,0.0497,0.0212,0.0611,0.0649,0.0255,0.0,0.0051,0.0169,0.0656,0.0698,0.0226,0.0197,0.0312,0.1784,0.0352,0.0282,0.1917,0.0,0.0292,0.0238,0.0496,0.061,0.0193,0.0395,0.0252,0.0565,0.0051,-0.2092,0.05,0.0064,0.0158,-0.1657,0.0237,0.0143,0.012,-0.0067,0.0685,0.02,0.0348,0.0167,0.0344,0.013,0.0253,0.0249,1.6837,0.0503,0.0264,0.063,0.044,0.0269,-0.0006,0.0001,0.0668,0.0243,0.0411,0.0265,0.018,0.0652,0.0149,0.0267,0.0063,0.0065,0.0319,-0.0033,0.0153,0.0349,0.0064,0.0376,0.027,-0.0505,0.0093,-0.0046,0.0075,0.0936,-0.0095,-0.0134,-2.8792,0.0248,0.0142,0.002,-0.0052,0.015,0.0341,-0.4707,0.0503,0.0261,0.0,0.0468,0.0536,0.0834,0.02,0.0605,0.0336,0.0,-0.0751,0.0102,0.0233,0.0251,0.02,-0.0103,-0.0041,0.0243,-0.2498,0.0021,0.0348,0.0477,0.0048,-0.1049,0.0,0.0032,0.0536,0.0,0.0763,0.0292,0.0185,0.0944,0.0606,0.0099,0.0005,0.0187,-0.07,0.0,0.0508,0.1152,0.0491,-0.0909,0.0219,-0.655,0.0346,0.0175,0.0285,-0.1857,0.0476,0.0109,0.045,0.3188,0.0748,0.0438,-0.4897,0.0514,0.0482,0.0248,0.0502,0.0146,0.0124,0.0444,0.0349,0.0682,0.0264,0.0307,0.0248,0.0507,0.0025,-0.1485,-0.0274,0.0519,0.0301,0.0047,0.0387,0.1446,0.0418,0.0029,-0.026,0.0177,0.0189,0.008,-0.0941,0.0326,0.0141,-0.3583,0.0046,0.013,-0.0056,0.0598,-0.0111,0.0314,0.0163,-0.0084,-0.0088,0.0112,0.0114,0.0,-0.0163,-0.2519,0.0109,-0.0343,0.0289,0.0972,0.0298,0.0191,0.0641,0.0012,0.0975,0.1441,0.0494,0.0266,0.0107,-0.0154,-0.0441,0.0378,0.5742,0.0155,0.0674,-0.0141,-0.0118,-0.0529,-0.0727,-0.0206,-0.1267,0.0034,-0.3838,-0.0187,0.0716,0.0463,0.0536,0.061,0.0782,0.0114,0.0097,0.2695,-0.003,0.0352,0.0244,-0.2574,-0.0214,0.0268,-0.0059,0.0107,0.0268,0.0104,0.0125,0.0188,-0.0319,0.0155,0.0439,0.0237,0.0517,0.1186,0.073,0.0213,0.0388,-0.0018,0.0225,0.0453,0.0133,0.0819,0.0,0.0344,0.0273,0.0055,0.0012,0.0179,0.0277,0.026,0.0312,-0.4333,-0.0912,0.0296,0.0327,0.0179,0.0869,0.0269,0.0143,0.0142,0.0376,0.0187,0.0493,0.0064,0.0374,0.0203,0.0335,0.0394,0.0483,-0.0031,-0.0334,0.0041,0.0,0.0413,0.0169,0.0548,0.0229,0.0141,-0.57,0.0065,0.0233,0.007,0.0433,0.0249,0.0207,0.032,-0.3345,0.0,0.0231,-0.0069,-0.021,0.0155,0.0418,0.0078,-0.0054,0.0255,0.0277,-0.0032,0.0,0.0633,0.004,0.0356,0.0486,0.0083,0.0188,0.0451,0.0374,0.0813,0.0289,-0.0004,0.0181,0.0297,0.0226,0.0425,0.0348,0.0059,0.0265,0.061,0.0372,0.03,0.052,0.0498,0.0158,0.0304,0.0461,0.0079,0.0103,0.0226,0.0452,0.0307,0.0425,-0.0032,-0.0056,0.0174,-0.0197,0.0382,0.0112,0.0168,0.029,-0.0854,0.0094,0.0335,0.0351,0.0389,0.0065,0.0291,0.0,0.0312,0.0579,0.048,0.0182,0.0,0.0452,0.0356,0.0141,0.0477,0.0647,0.0185,0.0177,0.187,0.0245,0.0427,0.0402,-0.0065,0.0456,0.0323,0.0128,0.0105,0.0514,0.0727,0.0202,0.0264,-0.016,0.0184,0.04,-0.1639,0.0461,0.0093,0.0215,-0.0034,0.0,0.026,0.0559,-0.011,0.0157,-0.0221,0.0,0.0225,-0.2123,-0.0359,0.0456,0.0592,-0.0242,0.0243,0.0227,-0.0384,0.0546,-0.0906,-0.0104,-0.0169,-0.0228,0.0064,-1.37,0.052,0.003,0.0144,0.0182,0.4435,0.0408,0.0685,0.0294,-0.004,0.0391,0.0156,0.0165,0.0033,0.0242,-0.0054,0.0259,0.0286,0.0261,0.0,0.0158,0.0245,0.033,0.0234,0.0295,0.04,0.0092,-0.0003,0.0348,0.0502,0.085,-0.0177,0.0616,0.0252,0.0116,0.0023,0.0299,0.0415,-0.0324,0.0641,0.0113,-0.0103,0.0406,0.006,0.0374,0.0184,0.0988,0.0611,0.0434,0.0393,0.0289,-0.0505,0.0231,0.0298,0.0672,0.004,0.0116,0.0238,0.0125,0.0213,0.0261,0.3485,0.0441,-0.05,0.0363,0.0514,0.0608,0.0313,0.0272,0.0631,0.0207,-0.0765,0.0133,0.096,0.0575,0.0776,0.0156,0.0272],"yaxis":"y2","type":"scattergl"}],                        {"template":{"data":{"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"heatmapgl":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmapgl"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"#E5ECF6","showlakes":true,"showland":true,"subunitcolor":"white"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"bgcolor":"#E5ECF6","radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","gridwidth":2,"linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white"},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","gridwidth":2,"linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white"},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","gridwidth":2,"linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"bgcolor":"#E5ECF6","caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","zerolinewidth":2}}},"xaxis":{"anchor":"y","domain":[0.0,0.49],"title":{"text":"Latitude"}},"yaxis":{"anchor":"x","domain":[0.0,1.0],"title":{"text":"Estimated Yearly Change (C)"}},"xaxis2":{"anchor":"y2","domain":[0.51,1.0],"matches":"x","title":{"text":"Latitude"}},"yaxis2":{"anchor":"x2","domain":[0.0,1.0],"matches":"y","showticklabels":false},"annotations":[{"font":{},"showarrow":false,"text":"Above=True","x":0.245,"xanchor":"center","xref":"paper","y":1.0,"yanchor":"bottom","yref":"paper"},{"font":{},"showarrow":false,"text":"Above=False","x":0.755,"xanchor":"center","xref":"paper","y":1.0,"yanchor":"bottom","yref":"paper"}],"coloraxis":{"colorbar":{"title":{"text":"LONGITUDE"}},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"legend":{"tracegroupgap":0},"title":{"text":"Estimated Yearly Temperature Increase by Latitude (C)"}},                        {"responsive": true}                    ).then(function(){
                             
 var gd = document.getElementById('cc7f0ec6-60f0-40af-9780-2d91b22409f1');
@@ -480,13 +491,12 @@ if (outputEl) {{
                         })                };                });            </script>        </div>
 </div>
 </div>
-<div class="cell" data-execution_count="8">
-<div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co">## Produce Histogram ##</span></span>
+<div id="2c25e7db" class="cell" data-execution_count="8">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co">## Produce Histogram ##</span></span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>lat_hist <span class="op">=</span> latitude_mean_hist(<span class="dv">15</span>,<span class="dv">1970</span>,<span class="dv">2000</span>)</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>lat_hist.show()</span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>write_html(lat_hist,<span class="st">"lat15-hist.html"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>write_html(lat_hist,<span class="st">"lat15-hist.html"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
-
 <div>                            <div id="b004eaa6-9a20-430f-bd6f-b0bf3e5e2dae" class="plotly-graph-div" style="height:525px; width:100%;"></div>            <script type="text/javascript">                require(["plotly"], function(Plotly) {                    window.PLOTLYENV=window.PLOTLYENV || {};                                    if (document.getElementById("b004eaa6-9a20-430f-bd6f-b0bf3e5e2dae")) {                    Plotly.newPlot(                        "b004eaa6-9a20-430f-bd6f-b0bf3e5e2dae",                        [{"alignmentgroup":"True","bingroup":"x","histfunc":"sum","hovertemplate":"Below or Above Latitude 0=%{x}<br>sum of Mean of Estimated Yearly Increase=%{y}<extra></extra>","legendgroup":"","marker":{"color":"#636efa","pattern":{"shape":""}},"name":"","offsetgroup":"","orientation":"v","showlegend":false,"x":["Below 0","Above 0"],"xaxis":"x","y":[0.03337033639143733,0.011297632058287798],"yaxis":"y","type":"histogram"}],                        {"template":{"data":{"bar":[{"error_x":{"color":"#2a3f5f"},"error_y":{"color":"#2a3f5f"},"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"bar"}],"barpolar":[{"marker":{"line":{"color":"#E5ECF6","width":0.5},"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"barpolar"}],"carpet":[{"aaxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"baxis":{"endlinecolor":"#2a3f5f","gridcolor":"white","linecolor":"white","minorgridcolor":"white","startlinecolor":"#2a3f5f"},"type":"carpet"}],"choropleth":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"choropleth"}],"contour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"contour"}],"contourcarpet":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"contourcarpet"}],"heatmap":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmap"}],"heatmapgl":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"heatmapgl"}],"histogram":[{"marker":{"pattern":{"fillmode":"overlay","size":10,"solidity":0.2}},"type":"histogram"}],"histogram2d":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2d"}],"histogram2dcontour":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"histogram2dcontour"}],"mesh3d":[{"colorbar":{"outlinewidth":0,"ticks":""},"type":"mesh3d"}],"parcoords":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"parcoords"}],"pie":[{"automargin":true,"type":"pie"}],"scatter":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter"}],"scatter3d":[{"line":{"colorbar":{"outlinewidth":0,"ticks":""}},"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatter3d"}],"scattercarpet":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattercarpet"}],"scattergeo":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergeo"}],"scattergl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattergl"}],"scattermapbox":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scattermapbox"}],"scatterpolar":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolar"}],"scatterpolargl":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterpolargl"}],"scatterternary":[{"marker":{"colorbar":{"outlinewidth":0,"ticks":""}},"type":"scatterternary"}],"surface":[{"colorbar":{"outlinewidth":0,"ticks":""},"colorscale":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"type":"surface"}],"table":[{"cells":{"fill":{"color":"#EBF0F8"},"line":{"color":"white"}},"header":{"fill":{"color":"#C8D4E3"},"line":{"color":"white"}},"type":"table"}]},"layout":{"annotationdefaults":{"arrowcolor":"#2a3f5f","arrowhead":0,"arrowwidth":1},"autotypenumbers":"strict","coloraxis":{"colorbar":{"outlinewidth":0,"ticks":""}},"colorscale":{"diverging":[[0,"#8e0152"],[0.1,"#c51b7d"],[0.2,"#de77ae"],[0.3,"#f1b6da"],[0.4,"#fde0ef"],[0.5,"#f7f7f7"],[0.6,"#e6f5d0"],[0.7,"#b8e186"],[0.8,"#7fbc41"],[0.9,"#4d9221"],[1,"#276419"]],"sequential":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]],"sequentialminus":[[0.0,"#0d0887"],[0.1111111111111111,"#46039f"],[0.2222222222222222,"#7201a8"],[0.3333333333333333,"#9c179e"],[0.4444444444444444,"#bd3786"],[0.5555555555555556,"#d8576b"],[0.6666666666666666,"#ed7953"],[0.7777777777777778,"#fb9f3a"],[0.8888888888888888,"#fdca26"],[1.0,"#f0f921"]]},"colorway":["#636efa","#EF553B","#00cc96","#ab63fa","#FFA15A","#19d3f3","#FF6692","#B6E880","#FF97FF","#FECB52"],"font":{"color":"#2a3f5f"},"geo":{"bgcolor":"white","lakecolor":"white","landcolor":"#E5ECF6","showlakes":true,"showland":true,"subunitcolor":"white"},"hoverlabel":{"align":"left"},"hovermode":"closest","mapbox":{"style":"light"},"paper_bgcolor":"white","plot_bgcolor":"#E5ECF6","polar":{"angularaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"bgcolor":"#E5ECF6","radialaxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"scene":{"xaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","gridwidth":2,"linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white"},"yaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","gridwidth":2,"linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white"},"zaxis":{"backgroundcolor":"#E5ECF6","gridcolor":"white","gridwidth":2,"linecolor":"white","showbackground":true,"ticks":"","zerolinecolor":"white"}},"shapedefaults":{"line":{"color":"#2a3f5f"}},"ternary":{"aaxis":{"gridcolor":"white","linecolor":"white","ticks":""},"baxis":{"gridcolor":"white","linecolor":"white","ticks":""},"bgcolor":"#E5ECF6","caxis":{"gridcolor":"white","linecolor":"white","ticks":""}},"title":{"x":0.05},"xaxis":{"automargin":true,"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","zerolinewidth":2},"yaxis":{"automargin":true,"gridcolor":"white","linecolor":"white","ticks":"","title":{"standoff":15},"zerolinecolor":"white","zerolinewidth":2}}},"xaxis":{"anchor":"y","domain":[0.0,1.0],"title":{"text":"Below or Above Latitude 0"}},"yaxis":{"anchor":"x","domain":[0.0,1.0],"title":{"text":"sum of Mean of Estimated Yearly Increase"}},"legend":{"tracegroupgap":0},"title":{"text":"Means of Yearly Change by Latitude"},"barmode":"relative"},                        {"responsive": true}                    ).then(function(){
                             
 var gd = document.getElementById('b004eaa6-9a20-430f-bd6f-b0bf3e5e2dae');
@@ -527,43 +537,58 @@ if (outputEl) {{
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
-window.document.addEventListener("DOMContentLoaded", function (event) {
-  const toggleBodyColorMode = (bsSheetEl) => {
-    const mode = bsSheetEl.getAttribute("data-mode");
-    const bodyEl = window.document.querySelector("body");
-    if (mode === "dark") {
-      bodyEl.classList.add("quarto-dark");
-      bodyEl.classList.remove("quarto-light");
-    } else {
-      bodyEl.classList.add("quarto-light");
-      bodyEl.classList.remove("quarto-dark");
-    }
-  }
-  const toggleBodyColorPrimary = () => {
-    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
-    if (bsSheetEl) {
-      toggleBodyColorMode(bsSheetEl);
-    }
-  }
-  toggleBodyColorPrimary();  
-  const icon = "";
-  const anchorJS = new window.AnchorJS();
-  anchorJS.options = {
-    placement: 'right',
-    icon: icon
-  };
-  anchorJS.add('.anchored');
-  const isCodeAnnotation = (el) => {
-    for (const clz of el.classList) {
-      if (clz.startsWith('code-annotation-')) {                     
-        return true;
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
       }
+      return false;
     }
-    return false;
-  }
-  const clipboard = new window.ClipboardJS('.code-copy-button', {
-    text: function(trigger) {
-      const codeEl = trigger.previousElementSibling.cloneNode(true);
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
       for (const childEl of codeEl.children) {
         if (isCodeAnnotation(childEl)) {
           childEl.remove();
@@ -571,195 +596,348 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
       }
       return codeEl.innerText;
     }
-  });
-  clipboard.on('success', function(e) {
-    // button target
-    const button = e.trigger;
-    // don't keep focus
-    button.blur();
-    // flash "checked"
-    button.classList.add('code-copy-button-checked');
-    var currentTitle = button.getAttribute("title");
-    button.setAttribute("title", "Copied!");
-    let tooltip;
-    if (window.bootstrap) {
-      button.setAttribute("data-bs-toggle", "tooltip");
-      button.setAttribute("data-bs-placement", "left");
-      button.setAttribute("data-bs-title", "Copied!");
-      tooltip = new bootstrap.Tooltip(button, 
-        { trigger: "manual", 
-          customClass: "code-copy-button-tooltip",
-          offset: [0, -8]});
-      tooltip.show();    
-    }
-    setTimeout(function() {
-      if (tooltip) {
-        tooltip.hide();
-        button.removeAttribute("data-bs-title");
-        button.removeAttribute("data-bs-toggle");
-        button.removeAttribute("data-bs-placement");
-      }
-      button.setAttribute("title", currentTitle);
-      button.classList.remove('code-copy-button-checked');
-    }, 1000);
-    // clear code selection
-    e.clearSelection();
-  });
-  function tippyHover(el, contentFn) {
-    const config = {
-      allowHTML: true,
-      content: contentFn,
-      maxWidth: 500,
-      delay: 100,
-      arrow: false,
-      appendTo: function(el) {
-          return el.parentElement;
-      },
-      interactive: true,
-      interactiveBorder: 10,
-      theme: 'quarto',
-      placement: 'bottom-start'
-    };
-    window.tippy(el, config); 
-  }
-  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
-  for (var i=0; i<noterefs.length; i++) {
-    const ref = noterefs[i];
-    tippyHover(ref, function() {
-      // use id or data attribute instead here
-      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
-      try { href = new URL(href).hash; } catch {}
-      const id = href.replace(/^#\/?/, "");
-      const note = window.document.getElementById(id);
-      return note.innerHTML;
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
     });
-  }
-      let selectedAnnoteEl;
-      const selectorForAnnotation = ( cell, annotation) => {
-        let cellAttr = 'data-code-cell="' + cell + '"';
-        let lineAttr = 'data-code-annotation="' +  annotation + '"';
-        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
-        return selector;
-      }
-      const selectCodeLines = (annoteEl) => {
-        const doc = window.document;
-        const targetCell = annoteEl.getAttribute("data-target-cell");
-        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
-        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
-        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
-        const lineIds = lines.map((line) => {
-          return targetCell + "-" + line;
-        })
-        let top = null;
-        let height = null;
-        let parent = null;
-        if (lineIds.length > 0) {
-            //compute the position of the single el (top and bottom and make a div)
-            const el = window.document.getElementById(lineIds[0]);
-            top = el.offsetTop;
-            height = el.offsetHeight;
-            parent = el.parentElement.parentElement;
-          if (lineIds.length > 1) {
-            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-            height = bottom - top;
-          }
-          if (top !== null && height !== null && parent !== null) {
-            // cook up a div (if necessary) and position it 
-            let div = window.document.getElementById("code-annotation-line-highlight");
-            if (div === null) {
-              div = window.document.createElement("div");
-              div.setAttribute("id", "code-annotation-line-highlight");
-              div.style.position = 'absolute';
-              parent.appendChild(div);
-            }
-            div.style.top = top - 2 + "px";
-            div.style.height = height + 4 + "px";
-            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-            if (gutterDiv === null) {
-              gutterDiv = window.document.createElement("div");
-              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-              gutterDiv.style.position = 'absolute';
-              const codeCell = window.document.getElementById(targetCell);
-              const gutter = codeCell.querySelector('.code-annotation-gutter');
-              gutter.appendChild(gutterDiv);
-            }
-            gutterDiv.style.top = top - 2 + "px";
-            gutterDiv.style.height = height + 4 + "px";
-          }
-          selectedAnnoteEl = annoteEl;
-        }
-      };
-      const unselectCodeLines = () => {
-        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
-        elementsIds.forEach((elId) => {
-          const div = window.document.getElementById(elId);
-          if (div) {
-            div.remove();
-          }
-        });
-        selectedAnnoteEl = undefined;
-      };
-      // Attach click handler to the DT
-      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
-      for (const annoteDlNode of annoteDls) {
-        annoteDlNode.addEventListener('click', (event) => {
-          const clickedEl = event.target;
-          if (clickedEl !== selectedAnnoteEl) {
-            unselectCodeLines();
-            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
-            if (activeEl) {
-              activeEl.classList.remove('code-annotation-active');
-            }
-            selectCodeLines(clickedEl);
-            clickedEl.classList.add('code-annotation-active');
-          } else {
-            // Unselect the line
-            unselectCodeLines();
-            clickedEl.classList.remove('code-annotation-active');
-          }
-        });
-      }
-  const findCites = (el) => {
-    const parentEl = el.parentElement;
-    if (parentEl) {
-      const cites = parentEl.dataset.cites;
-      if (cites) {
-        return {
-          el,
-          cites: cites.split(' ')
-        };
-      } else {
-        return findCites(el.parentElement)
-      }
-    } else {
-      return undefined;
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
     }
-  };
-  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
-  for (var i=0; i<bibliorefs.length; i++) {
-    const ref = bibliorefs[i];
-    const citeInfo = findCites(ref);
-    if (citeInfo) {
-      tippyHover(citeInfo.el, function() {
-        var popup = window.document.createElement('div');
-        citeInfo.cites.forEach(function(cite) {
-          var citeDiv = window.document.createElement('div');
-          citeDiv.classList.add('hanging-indent');
-          citeDiv.classList.add('csl-entry');
-          var biblioDiv = window.document.getElementById('ref-' + cite);
-          if (biblioDiv) {
-            citeDiv.innerHTML = biblioDiv.innerHTML;
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/psyjosh\.quarto\.pub\/myblog");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
           }
-          popup.appendChild(citeDiv);
-        });
-        return popup.innerHTML;
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
       });
     }
-  }
-});
-</script>
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
 </div> <!-- /content -->
+
 
 
 
